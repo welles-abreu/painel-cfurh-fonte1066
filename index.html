@@ -79,22 +79,22 @@
           <div class="card-header">
             <div>
               <div class="card-title">1. Arrecadação Nacional da CFURH (2017–2026)</div>
-              <div class="card-subtitle">Em bilhões de reais (R$ bi) — ANEEL / Relatórios Setoriais (2017–2022) e MPO/LOA (2023–2026)</div>
+              <div class="card-subtitle">Em bilhões de reais (R$ bi) — ANEEL Dados Abertos (2017–2025 apurado) e Estimativa LOA/MPO (2026)</div>
             </div>
           </div>
           <div class="chart-box"><canvas id="chartCfurh10y"></canvas></div>
-          <p class="card-subtitle" style="margin-top:10px;">*Nota: Em 2021 (crise hídrica), o consolidado nacional anual não consta em relatórios textuais resumidos, devendo ser consultado diretamente no Painel Integrado da ANEEL.</p>
+          <p class="card-subtitle" style="margin-top:10px;">*2021 (em âmbar): R$ 1,633 bilhão apurado pela ANEEL (reflexo da crise hídrica e TAR de R$ 76,00/MWh). *2026: R$ 2,620 bi estimados na LOA/MPO (R$ 2,122 bi já apurados pela ANEEL até set/2026).</p>
         </div>
 
         <div class="card">
           <div class="card-header">
             <div>
               <div class="card-title">2. Execução da Ação 20VS em 10 Anos (2017–2026 + PLOA 2027)</div>
-              <div class="card-subtitle">Formulação e Apoio à Implementação da PNRH (em R$ mil) — SIOP</div>
+              <div class="card-subtitle">Formulação e Apoio à Implementação da PNRH (em R$ mil) — SIOP SPARQL Oficial</div>
             </div>
           </div>
           <div class="chart-box"><canvas id="chart20vs10y"></canvas></div>
-          <p class="card-subtitle" style="margin-top:10px;">*Nota: 2017–2022 referem-se a leituras da série histórica gráfica do SIOP; 2023–2027 são valores exatos ao centavo do SIOP.</p>
+          <p class="card-subtitle" style="margin-top:10px;">*Valores exatos extraídos do SIOP SPARQL: PLOA Total vs. Empenhado na Fonte 134 (2017–2022) / Fonte 1066 (2023–2026).</p>
         </div>
       </div>
 
@@ -140,6 +140,42 @@
 
     <!-- ==================== ABA 2: AUDITORIA & ANÁLISE TÉCNICA ==================== -->
     <section id="tab-auditoria" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Série Histórica Completa de 10 Anos: Arrecadação ANEEL &amp; Ação 20VS (2017–2026)</div>
+            <div class="card-subtitle">Dados oficiais extraídos diretamente da base <code>cfurh-geracao.csv</code> da ANEEL (atualizada em 05/12/2026) e do endpoint <code>SIOP SPARQL</code>.</div>
+          </div>
+          <span class="badge badge-green">✔ Série 2017–2026 Completa</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ano</th>
+                <th class="num">CFURH Apurada ANEEL (R$)</th>
+                <th class="num">TAR Média (R$/MWh)</th>
+                <th class="num">20VS — PLOA Total (R$)</th>
+                <th class="num">20VS — Empenhado Total (R$)</th>
+                <th class="num">20VS — Empenhado Fonte 134/1066 (R$)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>2017</strong></td><td class="num">1.513.438.297,28</td><td class="num">72,20</td><td class="num">550.000,00</td><td class="num">531.257,00</td><td class="num">343.757,00 <em>(Fte 134)</em></td></tr>
+              <tr><td><strong>2018</strong></td><td class="num">1.624.551.664,94</td><td class="num">74,03</td><td class="num">1.150.659,00</td><td class="num">370.297,00</td><td class="num">370.297,00 <em>(Fte 134)</em></td></tr>
+              <tr><td><strong>2019</strong></td><td class="num">1.800.794.655,73</td><td class="num">77,38</td><td class="num">1.560.000,00</td><td class="num">1.519.831,00</td><td class="num">1.153.588,00 <em>(Fte 134)</em></td></tr>
+              <tr><td><strong>2020</strong></td><td class="num">1.862.576.517,29</td><td class="num">79,62</td><td class="num">3.060.000,00</td><td class="num">4.178.852,00</td><td class="num">3.005.957,00 <em>(Fte 134)</em></td></tr>
+              <tr><td><strong>2021</strong></td><td class="num"><strong>1.632.875.323,11</strong></td><td class="num">76,00</td><td class="num">2.000.000,00</td><td class="num">1.780.000,00</td><td class="num">1.530.000,00 <em>(Fte 134)</em></td></tr>
+              <tr><td><strong>2022</strong></td><td class="num">2.127.288.564,19</td><td class="num">83,78</td><td class="num">2.500.000,00</td><td class="num">1.113.879,00</td><td class="num">1.113.879,00 <em>(Fte 134)</em></td></tr>
+              <tr><td><strong>2023</strong></td><td class="num">2.236.626.198,20</td><td class="num">89,79</td><td class="num">2.000.000,00</td><td class="num">2.171.000,00</td><td class="num">1.771.000,00 <em>(Fte 1066)</em></td></tr>
+              <tr><td><strong>2024</strong></td><td class="num">2.378.403.219,23</td><td class="num">94,45</td><td class="num">432.151,00</td><td class="num">310.515,00</td><td class="num">310.515,00 <em>(Fte 1066)</em></td></tr>
+              <tr><td><strong>2025</strong></td><td class="num">2.601.481.918,16</td><td class="num">110,54</td><td class="num">467.560,00</td><td class="num">467.560,00</td><td class="num">467.560,00 <em>(Fte 1066)</em></td></tr>
+              <tr><td><strong>2026*</strong></td><td class="num">2.121.803.655,46 <em>(jan–set)</em></td><td class="num">116,26</td><td class="num">300.000,00</td><td class="num">300.000,00</td><td class="num">300.000,00 <em>(Fte 1066)</em></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
       <div class="card">
         <div class="card-header">
           <div>
@@ -369,7 +405,8 @@
         </ul>
 
         <h2>3. Análise Histórica de 10 Anos (2017–2026)</h2>
-        <p>Entre 2017 e 2026, a arrecadação nacional da CFURH avançou de aproximadamente R$ 1,40 bilhão (2017, após redução da TAR para R$ 72,20/MWh) para R$ 2,620 bilhões (estimativa LOA 2026). No sentido oposto, a Ação <strong>20VS</strong> (Formulação e Apoio à Implementação da Política Nacional de Recursos Hídricos) atingiu pico de ~R$ 4,20 milhões em 2020, recuou para R$ 1,77 milhão em 2023, R$ 323,5 mil em 2024, R$ 467,6 mil em 2025 e R$ 300,0 mil em 2026.</p>
+        <p>De acordo com os microdados oficiais da ANEEL (<code>cfurh-geracao.csv</code>), a arrecadação nacional da CFURH cresceu <strong>+71,89%</strong> entre 2017 (<strong>R$ 1,513 bilhão</strong>, TAR de R$ 72,20/MWh) e 2025 (<strong>R$ 2,601 bilhões</strong>, TAR de R$ 110,54/MWh), registrando retração pontual apenas em 2021 (<strong>R$ 1,633 bilhão</strong>, TAR de R$ 76,00/MWh) em razão da crise hídrica severa. Em 2026, já foram apurados R$ 2,122 bilhões até setembro, com estimativa anual de R$ 2,620 bilhões na LOA.</p>
+        <p>No sentido oposto, conforme o SIOP, a Ação <strong>20VS</strong> (Formulação e Apoio à Implementação da Política Nacional de Recursos Hídricos) atingiu pico de empenho de <strong>R$ 3,006 milhões</strong> na Fonte 134 em 2020 (R$ 4,179 milhões no total das fontes), recuou para R$ 1,53 milhão (2021), R$ 1,11 milhão (2022), R$ 1,77 milhão (2023), R$ 310,5 mil (2024), R$ 467,6 mil (2025) e R$ 300,0 mil (2026), com previsão de apenas R$ 94,08 mil no PLOA 2027.</p>
         <p>Esse subfinanciamento compromete o funcionamento do Conselho Nacional de Recursos Hídricos (CNRH), a articulação dos Comitês de Bacia Hidrográfica, o apoio aos Planos Estaduais de Recursos Hídricos (PERHs) e o cumprimento do ciclo de revisão do Plano Nacional de Recursos Hídricos (PNRH 2022–2040), previsto para 2026 pela Resolução CNRH nº 232/2022.</p>
 
         <h2>4. Diagnóstico Fiscal: DRU vs. Reserva de Contingência (0Z00)</h2>
