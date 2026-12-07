@@ -13,30 +13,22 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="container topbar-inner">
+    <div class="container">
       <div>
         <div class="brand-badge">💧 Dados Públicos • Orçamento Federal • 2017–2026</div>
         <h1>Observatório da Fonte 1066 &amp; CFURH</h1>
         <p>Análise técnica de 10 anos sobre a arrecadação dos "royalties da água" (CFURH) e a execução da Fonte Orçamentária 1066 no financiamento da Política Nacional de Recursos Hídricos.</p>
       </div>
-      <div class="topbar-actions">
-        <button class="btn btn-white" onclick="switchTab('relatorio')">📄 Relatório Executivo (PDF)</button>
-        <button class="btn btn-outline-white" onclick="switchTab('video')">🎬 Vídeo Tutorial</button>
-        <button class="btn btn-outline-white" onclick="switchTab('dados')">🔗 Fontes &amp; Dados Abertos</button>
-      </div>
+      <nav class="topbar-nav" aria-label="Navegação principal do painel">
+        <button class="tab-btn active" data-tab="painel" onclick="switchTab('painel')">📊 Painel 10 Anos</button>
+        <button class="tab-btn" data-tab="auditoria" onclick="switchTab('auditoria')">🔍 Auditoria &amp; Análise Técnica</button>
+        <button class="tab-btn" data-tab="infografico" onclick="switchTab('infografico')">🤖 Infográfico Multiagêntico</button>
+        <button class="tab-btn" data-tab="relatorio" onclick="switchTab('relatorio')">📑 Relatório Executivo (PDF)</button>
+        <button class="tab-btn" data-tab="video" onclick="switchTab('video')">🎥 Vídeo Tutorial</button>
+        <button class="tab-btn" data-tab="dados" onclick="switchTab('dados')">📂 Dados Abertos &amp; Fontes</button>
+      </nav>
     </div>
   </header>
-
-  <nav class="nav-tabs-wrapper" aria-label="Navegação principal do painel">
-    <div class="container nav-tabs">
-      <button class="tab-btn active" data-tab="painel" onclick="switchTab('painel')">📊 Painel 10 Anos</button>
-      <button class="tab-btn" data-tab="auditoria" onclick="switchTab('auditoria')">🔍 Auditoria &amp; Análise Técnica</button>
-      <button class="tab-btn" data-tab="infografico" onclick="switchTab('infografico')">🤖 Infográfico Multiagêntico</button>
-      <button class="tab-btn" data-tab="relatorio" onclick="switchTab('relatorio')">📑 Relatório Executivo (PDF)</button>
-      <button class="tab-btn" data-tab="video" onclick="switchTab('video')">🎥 Vídeo Tutorial</button>
-      <button class="tab-btn" data-tab="dados" onclick="switchTab('dados')">📂 Dados Abertos &amp; Fontes</button>
-    </div>
-  </nav>
 
   <main class="container">
     <!-- ==================== ABA 1: PAINEL 10 ANOS ==================== -->
