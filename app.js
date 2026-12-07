@@ -74,15 +74,18 @@ document.addEventListener('DOMContentLoaded', () => {
   Chart.defaults.font.family = "'Inter', sans-serif";
   Chart.defaults.color = '#334155';
 
-  // Gráfico 1: Arrecadação CFURH 10 anos
+  // Gráfico 1: Arrecadação CFURH 10 anos (ANEEL oficial 2017-2025 + LOA 2026)
   new Chart(document.getElementById('chartCfurh10y'), {
     type: 'bar',
     data: {
-      labels: ['2017', '2018', '2019', '2020', '2021*', '2022', '2023', '2024', '2025', '2026'],
+      labels: ['2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026*'],
       datasets: [{
-        label: 'Arrecadação / Estimativa CFURH (R$ Bilhões)',
-        data: [1.40, 1.50, 1.81, 1.86, null, 1.83, 1.999, 2.278, 2.424, 2.620],
-        backgroundColor: (ctx) => ctx.dataIndex >= 6 ? '#0369a1' : '#38bdf8',
+        label: 'Arrecadação CFURH Apurada ANEEL / LOA 2026 (R$ Bilhões)',
+        data: [1.513, 1.625, 1.801, 1.863, 1.633, 2.127, 2.237, 2.378, 2.601, 2.620],
+        backgroundColor: (ctx) => {
+          if (ctx.dataIndex === 4) return '#f59e0b'; // destaque 2021 crise hídrica
+          return ctx.dataIndex >= 6 ? '#0369a1' : '#38bdf8';
+        },
         borderRadius: 6
       }]
     },
@@ -93,7 +96,11 @@ document.addEventListener('DOMContentLoaded', () => {
         legend: { display: false },
         tooltip: {
           callbacks: {
-            label: (ctx) => ctx.raw === null ? 'Consultar Painel Integrado ANEEL' : `R$ ${ctx.raw.toFixed(3)} bilhões`
+            label: (ctx) => {
+              if (ctx.dataIndex === 4) return 'R$ 1,633 bilhão (ANEEL oficial — crise hídrica)';
+              if (ctx.dataIndex === 9) return 'R$ 2,620 bilhões (Estimativa LOA/MPO; R$ 2,122 bi apurados ANEEL jan–set)';
+              return `R$ ${ctx.raw.toFixed(3)} bilhões (ANEEL oficial)`;
+            }
           }
         }
       },
@@ -103,23 +110,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Gráfico 2: Ação 20VS 10 anos + PLOA 2027
+  // Gráfico 2: Ação 20VS 10 anos + PLOA 2027 (SIOP SPARQL oficial)
   new Chart(document.getElementById('chart20vs10y'), {
     type: 'line',
     data: {
       labels: ['2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026', '2027*'],
       datasets: [
         {
-          label: 'PLOA (R$ mil)',
-          data: [500, 1120, 1520, 3050, 1800, 2500, 2000, 432.15, 467.56, 300, 94.08],
+          label: 'PLOA Total (R$ mil)',
+          data: [550.0, 1150.66, 1560.0, 3060.0, 2000.0, 2500.0, 2000.0, 432.15, 467.56, 300.0, 94.08],
           borderColor: '#0284c7',
           backgroundColor: 'rgba(2, 132, 199, 0.1)',
           tension: 0.25,
           fill: false
         },
         {
-          label: 'Dotação Atual (R$ mil)',
-          data: [500, 500, 1580, 4200, 1620, 1100, 1771, 323.49, 467.56, 300, null],
+          label: 'Empenhado Fonte 134 / 1066 (R$ mil)',
+          data: [343.76, 370.30, 1153.59, 3005.96, 1530.0, 1113.88, 1771.0, 310.52, 467.56, 300.0, null],
           borderColor: '#dc2626',
           backgroundColor: 'rgba(220, 38, 38, 0.12)',
           borderWidth: 3,
