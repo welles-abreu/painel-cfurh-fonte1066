@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Observatório da Fonte 1066 &amp; CFURH (2017–2026) | Transparência Hídrica</title>
+  <meta name="description" content="Painel interativo, auditoria de 10 anos, infográfico multiagêntico, relatório executivo em PDF e dados abertos sobre a Fonte 1066 e a CFURH no Orçamento Federal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <div class="brand-badge">💧 Dados Públicos • Orçamento Federal • 2017–2026</div>
+        <h1>Observatório da Fonte 1066 &amp; CFURH</h1>
+        <p>Análise técnica de 10 anos sobre a arrecadação dos "royalties da água" (CFURH) e a execução da Fonte Orçamentária 1066 no financiamento da Política Nacional de Recursos Hídricos.</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-white" onclick="switchTab('relatorio')">📄 Relatório Executivo (PDF)</button>
+        <button class="btn btn-outline-white" onclick="switchTab('video')">🎬 Vídeo Tutorial</button>
+        <button class="btn btn-outline-white" onclick="switchTab('dados')">🔗 Fontes &amp; Dados Abertos</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-tabs-wrapper" aria-label="Navegação principal do painel">
+    <div class="container nav-tabs">
+      <button class="tab-btn active" data-tab="painel" onclick="switchTab('painel')">📊 Painel 10 Anos</button>
+      <button class="tab-btn" data-tab="auditoria" onclick="switchTab('auditoria')">🔍 Auditoria &amp; Análise Técnica</button>
+      <button class="tab-btn" data-tab="infografico" onclick="switchTab('infografico')">🤖 Infográfico Multiagêntico</button>
+      <button class="tab-btn" data-tab="relatorio" onclick="switchTab('relatorio')">📑 Relatório Executivo (PDF)</button>
+      <button class="tab-btn" data-tab="video" onclick="switchTab('video')">🎥 Vídeo Tutorial</button>
+      <button class="tab-btn" data-tab="dados" onclick="switchTab('dados')">📂 Dados Abertos &amp; Fontes</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- ==================== ABA 1: PAINEL 10 ANOS ==================== -->
+    <section id="tab-painel" class="tab-panel active">
+      <div class="callout">
+        <h4>💡 O que é a Fonte 1066 e a CFURH? (Guia Rápido)</h4>
+        <p>Toda vez que uma usina hidrelétrica gera energia usando a água dos rios brasileiros, ela paga uma compensação chamada <strong>CFURH</strong> (7% do valor da energia produzida). Parte desse valor vai para Estados e Municípios, e uma fatia de <strong>3% da parcela de 6,25%</strong> é destinada por lei (Fonte <strong>1066</strong> no Orçamento Federal, antiga Fonte 134 até 2022) para cuidar do planejamento nacional das águas (Ação <strong>20VS</strong>) e da conservação de bacias (Ação <strong>20VR</strong>).</p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card success">
+          <div class="kpi-label">Arrecadação Total CFURH (LOA 2026)</div>
+          <div class="kpi-value">R$ 2,62 bi</div>
+          <div class="kpi-desc">Crescimento nominal de +31,1% entre 2023 e 2026 (MPO/LOA).</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Cota Líquida Fonte 1066 (2026)</div>
+          <div class="kpi-value">R$ 49,13 mi</div>
+          <div class="kpi-desc">Após retenção de 30% pela DRU (EC nº 135/2024: -R$ 21,06 mi).</div>
+        </div>
+        <div class="kpi-card danger">
+          <div class="kpi-label">Retido na Reserva 0Z00 (2026)</div>
+          <div class="kpi-value">99,18%</div>
+          <div class="kpi-desc">R$ 83,26 mi parados na Reserva Financeira; sobe para 99,75% no PLOA 2027.</div>
+        </div>
+        <div class="kpi-card warning">
+          <div class="kpi-label">Ação 20VS — PNRH (LOA 2026)</div>
+          <div class="kpi-value">R$ 300 mil</div>
+          <div class="kpi-desc">Apenas 0,36% da Fonte 1066 na UO 53101 (queda de -85% vs. PLOA 2023).</div>
+        </div>
+      </div>
+
+      <div class="callout danger">
+        <h4>⚠️ Principal Descoberta da Auditoria Pública</h4>
+        <p>Embora a EC nº 135/2024 tenha passado a desvincular 30% da parcela federal da CFURH via DRU a partir de 2025, <strong>o gargalo imediato não é falta de arrecadação</strong>: mais de <strong>99% dos recursos líquidos da Fonte 1066</strong> na Unidade Orçamentária 53101 ficam imobilizados na <strong>Ação 0Z00 (Reserva de Contingência Financeira)</strong> por restrições de limite de despesa primária (LC nº 200/2023).</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">1. Arrecadação Nacional da CFURH (2017–2026)</div>
+              <div class="card-subtitle">Em bilhões de reais (R$ bi) — ANEEL / Relatórios Setoriais (2017–2022) e MPO/LOA (2023–2026)</div>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="chartCfurh10y"></canvas></div>
+          <p class="card-subtitle" style="margin-top:10px;">*Nota: Em 2021 (crise hídrica), o consolidado nacional anual não consta em relatórios textuais resumidos, devendo ser consultado diretamente no Painel Integrado da ANEEL.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">2. Execução da Ação 20VS em 10 Anos (2017–2026 + PLOA 2027)</div>
+              <div class="card-subtitle">Formulação e Apoio à Implementação da PNRH (em R$ mil) — SIOP</div>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="chart20vs10y"></canvas></div>
+          <p class="card-subtitle" style="margin-top:10px;">*Nota: 2017–2022 referem-se a leituras da série histórica gráfica do SIOP; 2023–2027 são valores exatos ao centavo do SIOP.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">3. O Funil da Fonte 1066 na UO 53101 (2023–2027)</div>
+              <div class="card-subtitle">Comparação entre Reserva de Contingência (0Z00) e Ações Finalísticas (20VR + 20VS)</div>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="chartFunil0z00"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">4. Rateio da CFURH e Efeito da DRU (2023–2026)</div>
+              <div class="card-subtitle">Parcelas legais em R$ milhões — Estados/Municípios protegidos vs. União sujeita à DRU a partir de 2025</div>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="chartRateioDru"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Simulador Didático -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🧮 Simulador Cidadão: Para onde vão cada R$ 100,00 da CFURH?</div>
+            <div class="card-subtitle">Alterne o período para entender como a Emenda Constitucional nº 135/2024 (DRU) mudou a divisão a partir de 2025.</div>
+          </div>
+          <div class="sim-controls">
+            <button class="btn btn-primary" id="btnSimPre" onclick="setSimMode('pre')">Até 2024 (Sem DRU)</button>
+            <button class="btn btn-secondary" id="btnSimPos" onclick="setSimMode('pos')">2025–2026 (Com DRU 30% na União)</button>
+          </div>
+        </div>
+        <div class="sim-bar" id="simBar"></div>
+        <div class="sim-legend" id="simLegend"></div>
+        <div id="simNote" class="callout warning" style="margin-top:16px; margin-bottom:0;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 2: AUDITORIA & ANÁLISE TÉCNICA ==================== -->
+    <section id="tab-auditoria" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Auditoria Matemática do Rateio Legal da CFURH (LOA 2023–2026)</div>
+            <div class="card-subtitle">Verificação cruzada entre a arrecadação estimada (MPO) e as alíquotas da Lei nº 8.001/1990, Lei nº 9.648/1998 e EC nº 135/2024. Divergência de soma: R$ 0,00 em todos os exercícios.</div>
+          </div>
+          <span class="badge badge-green">✔ 100% Auditado ao Centavo</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Exercício</th>
+                <th class="num">Total CFURH (R$)</th>
+                <th class="num">Estados/DF/Mun (1234)</th>
+                <th class="num">ANA (1071)</th>
+                <th class="num">FNDCT (1104+1109)</th>
+                <th class="num">MME (1053)</th>
+                <th class="num">PNRH / Fonte 1066</th>
+                <th class="num">DRU (Fonte 1000)</th>
+                <th class="num">DRU s/ União</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>2023</strong></td>
+                <td class="num">1.998.959.323,00</td>
+                <td class="num">1.606.306.599,00</td>
+                <td class="num">214.174.213,00</td>
+                <td class="num">71.391.405,00</td>
+                <td class="num">53.543.553,00</td>
+                <td class="num"><strong>53.543.553,00</strong></td>
+                <td class="num">0,00</td>
+                <td class="num"><span class="badge badge-blue">0,00%</span></td>
+              </tr>
+              <tr>
+                <td><strong>2024</strong></td>
+                <td class="num">2.277.529.791,00</td>
+                <td class="num">1.830.157.868,00</td>
+                <td class="num">244.021.049,00</td>
+                <td class="num">81.340.350,00</td>
+                <td class="num">61.005.262,00</td>
+                <td class="num"><strong>61.005.262,00</strong></td>
+                <td class="num">0,00</td>
+                <td class="num"><span class="badge badge-blue">0,00%</span></td>
+              </tr>
+              <tr>
+                <td><strong>2025</strong></td>
+                <td class="num">2.424.133.825,00</td>
+                <td class="num">1.947.964.681,00</td>
+                <td class="num">181.810.037,00</td>
+                <td class="num">60.603.345,00</td>
+                <td class="num">45.452.509,00</td>
+                <td class="num"><strong>45.452.509,00</strong></td>
+                <td class="num">142.850.744,00</td>
+                <td class="num"><span class="badge badge-red">30,00%</span></td>
+              </tr>
+              <tr>
+                <td><strong>2026</strong></td>
+                <td class="num">2.620.289.715,00</td>
+                <td class="num">2.105.589.949,00</td>
+                <td class="num">196.521.729,00</td>
+                <td class="num">65.507.243,00</td>
+                <td class="num">49.130.432,00</td>
+                <td class="num"><strong>49.130.432,00</strong></td>
+                <td class="num">154.409.930,00</td>
+                <td class="num"><span class="badge badge-red">30,00%</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Execução Orçamentária da Fonte 1066 na UO 53101 (SIOP, 2023–2027)</div>
+            <div class="card-subtitle">Detalhamento por Ação Orçamentária mostrando a esterilização progressiva na Reserva 0Z00 sob o Regime Fiscal Sustentável (LC nº 200/2023).</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Exercício</th>
+                <th>Ação</th>
+                <th>Descrição</th>
+                <th class="num">PLOA (R$)</th>
+                <th class="num">Dotação Atual (R$)</th>
+                <th class="num">Empenhado (R$)</th>
+                <th class="num">% na Fonte (PLOA)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>2023</td><td><code>0Z00</code></td><td>Reserva de Contingência Financeira</td><td class="num">72.316.377,00</td><td class="num">72.316.377,00</td><td class="num">0,00</td><td class="num"><span class="badge badge-amber">85,77%</span></td></tr>
+              <tr><td>2023</td><td><code>20VR</code></td><td>Conservação e Revitalização de Bacias</td><td class="num">10.000.000,00</td><td class="num">1.098.655,00</td><td class="num">1.098.654,35</td><td class="num">11,86%</td></tr>
+              <tr><td>2023</td><td><code>20VS</code></td><td>Política Nacional de Recursos Hídricos</td><td class="num">2.000.000,00</td><td class="num">1.771.000,00</td><td class="num">1.771.000,00</td><td class="num">2,37%</td></tr>
+              <tr><td>2024</td><td><code>0Z00</code></td><td>Reserva de Contingência Financeira</td><td class="num">93.311.789,00</td><td class="num">93.604.657,00</td><td class="num">0,00</td><td class="num"><span class="badge badge-amber">95,15%</span></td></tr>
+              <tr><td>2024</td><td><code>20VR</code></td><td>Conservação e Revitalização de Bacias</td><td class="num">4.321.493,00</td><td class="num">3.094.949,00</td><td class="num">3.087.789,48</td><td class="num">4,41%</td></tr>
+              <tr><td>2024</td><td><code>20VS</code></td><td>Política Nacional de Recursos Hídricos</td><td class="num">432.151,00</td><td class="num">323.486,00</td><td class="num">310.515,19</td><td class="num">0,44%</td></tr>
+              <tr><td>2025</td><td><code>0Z00</code></td><td>Reserva de Contingência Financeira</td><td class="num">107.592.318,00</td><td class="num">74.935.311,00</td><td class="num">0,00</td><td class="num"><span class="badge badge-red">98,84%</span></td></tr>
+              <tr><td>2025</td><td><code>20VR</code></td><td>Conservação e Revitalização de Bacias</td><td class="num">696.810,00</td><td class="num">696.810,00</td><td class="num">696.810,00</td><td class="num">0,64%</td></tr>
+              <tr><td>2025</td><td><code>20VS</code></td><td>Política Nacional de Recursos Hídricos</td><td class="num">467.560,00</td><td class="num">467.560,00</td><td class="num">467.560,00</td><td class="num">0,43%</td></tr>
+              <tr><td>2025</td><td><code>21HX</code></td><td>Segurança de Barragens</td><td class="num">100.000,00</td><td class="num">0,00</td><td class="num">0,00</td><td class="num">0,09%</td></tr>
+              <tr><td>2026</td><td><code>0Z00</code></td><td>Reserva de Contingência Financeira</td><td class="num">83.256.171,00</td><td class="num">83.256.171,00</td><td class="num">0,00</td><td class="num"><span class="badge badge-red">99,18%</span></td></tr>
+              <tr><td>2026</td><td><code>20VR</code></td><td>Conservação e Revitalização de Bacias</td><td class="num">392.464,00</td><td class="num">392.464,00</td><td class="num">392.464,00</td><td class="num">0,47%</td></tr>
+              <tr><td>2026</td><td><code>20VS</code></td><td>Política Nacional de Recursos Hídricos</td><td class="num">300.000,00</td><td class="num">300.000,00</td><td class="num">300.000,00</td><td class="num">0,36%</td></tr>
+              <tr><td>2027 (PLOA)</td><td><code>0Z00</code></td><td>Reserva de Contingência Financeira</td><td class="num">86.765.494,00</td><td class="num">—</td><td class="num">—</td><td class="num"><span class="badge badge-red">99,75%</span></td></tr>
+              <tr><td>2027 (PLOA)</td><td><code>20VR</code></td><td>Conservação e Revitalização de Bacias</td><td class="num">120.167,00</td><td class="num">—</td><td class="num">—</td><td class="num">0,14%</td></tr>
+              <tr><td>2027 (PLOA)</td><td><code>20VS</code></td><td>Política Nacional de Recursos Hídricos</td><td class="num">94.075,00</td><td class="num">—</td><td class="num">—</td><td class="num">0,11%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Padronização das Fontes (Pré-2023 vs. Pós-2023)</div>
+          <p style="margin-top:10px; font-size:0.9rem; color:var(--text-muted);">Até 2022, os recursos federais da CFURH tramitavam sob a <strong>Fonte 134</strong> (Compensações Financeiras pela Utilização de Recursos Hídricos). Com a <strong>Portaria Conjunta STN/SOF nº 20/2021</strong> e a <strong>Portaria SOF/ME nº 14.956/2021</strong>, vigentes a partir da LOA 2023, a União adotou códigos de 4 dígitos, criando a especificação <strong>066</strong> (<code>1066</code> para o exercício corrente e <code>2066</code> para exercícios anteriores), dedicada exclusivamente à Política Nacional de Recursos Hídricos, ao SINGREH e à Rede Hidrometeorológica Nacional.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Dupla Trava Fiscal: EC nº 135/2024 + LC nº 200/2023</div>
+          <p style="margin-top:10px; font-size:0.9rem; color:var(--text-muted);">1) <strong>Na receita (DRU):</strong> A EC nº 135/2024 incluiu receitas patrimoniais no art. 76 do ADCT até 2032, retirando 30% da cota da União (R$ 40,54 mi acumulados da Fonte 1066 em 2025–2026), mas preservando Estados e Municípios (§ 5º).<br/>2) <strong>Na despesa (Teto Primário):</strong> Os 70% restantes que continuam na Fonte 1066 exigem <em>limite de despesa primária</em> sob a LC nº 200/2023. Sem espaço fiscal autorizado na elaboração do PLOA, os recursos são alocados na Reserva <code>0Z00</code> (99,18% em 2026; 99,75% no PLOA 2027).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 3: INFOGRÁFICO MULTIAGÊNTICO ==================== -->
+    <section id="tab-infografico" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🤖 Como este Painel foi Construído: Arquitetura Multiagêntica</div>
+            <div class="card-subtitle">Fluxo colaborativo de agentes especializados com verificação cruzada, auditoria matemática ao centavo e blindagem rigorosa de LGPD e sigilo administrativo.</div>
+          </div>
+        </div>
+
+        <div class="agent-flow">
+          <div class="agent-node">
+            <div class="agent-step">1</div>
+            <h4>Agente Pesquisador de Dados Públicos</h4>
+            <p>Mapeou séries históricas de 10 anos (2017–2026) da CFURH na ANEEL, correspondência da Fonte 134 → 1066 (Portaria SOF 14.956/2021) e execução no SIOP/MPO, sinalizando lacunas documentadas sem inventar números.</p>
+          </div>
+          <div class="agent-node">
+            <div class="agent-step">2</div>
+            <h4>Agente Pesquisador Jurídico-Fiscal</h4>
+            <p>Consolidou o arcabouço legal completo: Leis nº 7.990/89, 8.001/90, 9.433/97, 9.648/98, 13.661/18, LC nº 200/23, Decreto nº 11.960/24, EC nº 135/24 e Resolução CNRH nº 232/22 (retificando referências de ano).</p>
+          </div>
+          <div class="agent-node">
+            <div class="agent-step">3</div>
+            <h4>Agente Auditor Matemático &amp; LGPD</h4>
+            <p>Auditou todas as somas da LOA 2023–2026 (R$ 0,00 de erro), validou a incidência exata de 30,00% da DRU sobre a União, conferiu o PLOA 2027 linha a linha e aplicou filtro estrito contra dados pessoais ou internos.</p>
+          </div>
+          <div class="agent-node">
+            <div class="agent-step">4</div>
+            <h4>Agente Arquiteto de Visualização &amp; Relatório</h4>
+            <p>Desenvolveu o painel interativo, o simulador cidadão ("Para onde vão cada R$ 100"), o relatório executivo com CSS de impressão A4 em PDF e os datasets abertos em CSV e JSON.</p>
+          </div>
+          <div class="agent-node">
+            <div class="agent-step">5</div>
+            <h4>Agente Produtor Audiovisual &amp; Publicação</h4>
+            <p>Produziu o vídeo tutorial didático em MP4 para cidadãos leigos e publicou todo o observatório no GitHub Pages com acesso público permanente.</p>
+          </div>
+        </div>
+
+        <div style="margin-top:24px; background:var(--surface-alt); border:1px solid var(--border); border-radius:12px; padding:20px;">
+          <h4 style="color:var(--primary-dark); margin-bottom:12px;">🛡️ Pipeline de Blindagem de Dados (LGPD &amp; LAI)</h4>
+          <svg viewBox="0 0 920 150" width="100%" style="max-width:920px; display:block; margin:0 auto;" role="img" aria-label="Diagrama de fluxo de dados públicos e blindagem LGPD">
+            <rect x="10" y="30" width="190" height="90" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+            <text x="105" y="65" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0c4a6e">Bases Públicas</text>
+            <text x="105" y="85" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#334155">SIOP • MPO • ANEEL</text>
+            <text x="105" y="101" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#334155">Planalto • Tesouro</text>
+
+            <line x1="205" y1="75" x2="245" y2="75" stroke="#0369a1" stroke-width="3" marker-end="url(#arrow)"/>
+
+            <rect x="250" y="30" width="190" height="90" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="345" y="65" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#78350f">Filtro LGPD &amp; Sigilo</text>
+            <text x="345" y="85" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#78350f">Zero nomes/CPFs</text>
+            <text x="345" y="101" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#78350f">Zero trâmites internos</text>
+
+            <line x1="445" y1="75" x2="485" y2="75" stroke="#0369a1" stroke-width="3"/>
+
+            <rect x="490" y="30" width="190" height="90" rx="12" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+            <text x="585" y="65" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#064e3b">Auditoria Matemática</text>
+            <text x="585" y="85" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#064e3b">Soma R$ 0,00 de erro</text>
+            <text x="585" y="101" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#064e3b">DRU 30,00% verificada</text>
+
+            <line x1="685" y1="75" x2="725" y2="75" stroke="#0369a1" stroke-width="3"/>
+
+            <rect x="730" y="30" width="180" height="90" rx="12" fill="#0369a1" stroke="#0c4a6e" stroke-width="2"/>
+            <text x="820" y="65" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Produtos Públicos</text>
+            <text x="820" y="85" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#e0f2fe">Painel • PDF • CSV</text>
+            <text x="820" y="101" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#e0f2fe">Vídeo • GitHub Pages</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 4: RELATÓRIO EXECUTIVO (PDF) ==================== -->
+    <section id="tab-relatorio" class="tab-panel">
+      <div class="card no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <div class="card-title">Relatório Executivo Técnico — Pronto para Impressão / PDF</div>
+          <div class="card-subtitle">Clique no botão ao lado e selecione "Salvar como PDF" na janela de impressão do seu navegador.</div>
+        </div>
+        <button class="btn btn-primary" onclick="window.print()">🖨️ Imprimir / Salvar em PDF</button>
+      </div>
+
+      <article class="report-doc">
+        <div class="print-only-header">
+          <h1>Relatório Executivo: Análise de 10 Anos da Fonte 1066 e da CFURH no Orçamento Federal (2017–2026)</h1>
+          <p>Observatório de Transparência Hídrica • Fonte: Dados Públicos (SIOP, MPO, ANEEL, Planalto, Tesouro Nacional)</p>
+        </div>
+
+        <h2>1. Sumário Executivo</h2>
+        <p>Este relatório apresenta uma análise técnica e histórica de 10 anos (2017–2026, com projeção do PLOA 2027) sobre a arrecadação da <strong>Compensação Financeira pela Utilização de Recursos Hídricos (CFURH)</strong> e a execução orçamentária da <strong>Fonte 1066</strong> (antiga Fonte 134 até 2022) no Orçamento Geral da União.</p>
+        <p>Os dados públicos auditados demonstram um paradoxo fiscal crítico: enquanto a arrecadação nacional da CFURH cresceu <strong>+31,08%</strong> entre 2023 e 2026 (passando de R$ 1,999 bilhão para R$ 2,620 bilhões), a dotação destinada à principal ação de planejamento nacional das águas (<strong>Ação 20VS</strong>) caiu para apenas <strong>R$ 300 mil</strong> na LOA 2026 e <strong>R$ 94,08 mil</strong> no PLOA 2027.</p>
+        <p>A auditoria orçamentária revela que essa escassez possui duas camadas distintas: (i) a incidência da <strong>Desvinculação de Receitas da União (DRU) de 30%</strong> a partir de 2025 (EC nº 135/2024), que retirou R$ 40,54 milhões da Fonte 1066 no biênio 2025–2026; e (ii) principalmente, a <strong>esterilização orçamentária na origem</strong>, pela qual <strong>99,18%</strong> (2026) e <strong>99,75%</strong> (PLOA 2027) dos recursos líquidos da Fonte 1066 na Unidade Orçamentária 53101 permanecem retidos na <strong>Ação 0Z00 (Reserva de Contingência Financeira)</strong> por ausência de limite de despesa primária sob a Lei Complementar nº 200/2023.</p>
+
+        <h2>2. Base Legal e Desenho Institucional</h2>
+        <ul>
+          <li><strong>Lei nº 7.990/1989 e Lei nº 8.001/1990 (alterada pela Lei nº 13.661/2018):</strong> Instituem a CFURH e definem o rateio da parcela de 6,25% em <strong>65% para Municípios</strong>, <strong>25% para Estados/DF</strong> e <strong>10% para a União</strong> (3% Recursos Hídricos/Fonte 1066, 3% MME/Fonte 1053 e 4% FNDCT/Fontes 1104 e 1109).</li>
+          <li><strong>Lei nº 9.433/1997 (Lei das Águas) e Lei nº 9.648/1998 (c/c Lei nº 13.360/2016):</strong> Consolidam a alíquota total da CFURH em <strong>7%</strong> do valor da energia gerada, destinando <strong>0,75%</strong> diretamente à implementação da PNRH e do SINGREH (ANA, Fonte 1071) e os <strong>6,25%</strong> restantes ao rateio federativo.</li>
+          <li><strong>Portaria SOF/ME nº 14.956/2021:</strong> Padronizou as fontes de recursos da União a partir de 2023, substituindo a antiga Fonte 134 pela especificação <strong>066</strong> (<code>1066</code> no exercício corrente).</li>
+          <li><strong>Lei Complementar nº 200/2023 (Regime Fiscal Sustentável):</strong> Submete despesas primárias discricionárias custeadas por receitas vinculadas ao limite global de gasto primário do Poder Executivo.</li>
+          <li><strong>Emenda Constitucional nº 135/2024:</strong> Prorrogou a DRU até 2032 com alíquota de <strong>30%</strong>, incluindo as receitas patrimoniais (caso da CFURH) a partir de 2025, mas protegendo expressamente as transferências obrigatórias a Estados, DF e Municípios (art. 76, § 5º, do ADCT).</li>
+        </ul>
+
+        <h2>3. Análise Histórica de 10 Anos (2017–2026)</h2>
+        <p>Entre 2017 e 2026, a arrecadação nacional da CFURH avançou de aproximadamente R$ 1,40 bilhão (2017, após redução da TAR para R$ 72,20/MWh) para R$ 2,620 bilhões (estimativa LOA 2026). No sentido oposto, a Ação <strong>20VS</strong> (Formulação e Apoio à Implementação da Política Nacional de Recursos Hídricos) atingiu pico de ~R$ 4,20 milhões em 2020, recuou para R$ 1,77 milhão em 2023, R$ 323,5 mil em 2024, R$ 467,6 mil em 2025 e R$ 300,0 mil em 2026.</p>
+        <p>Esse subfinanciamento compromete o funcionamento do Conselho Nacional de Recursos Hídricos (CNRH), a articulação dos Comitês de Bacia Hidrográfica, o apoio aos Planos Estaduais de Recursos Hídricos (PERHs) e o cumprimento do ciclo de revisão do Plano Nacional de Recursos Hídricos (PNRH 2022–2040), previsto para 2026 pela Resolução CNRH nº 232/2022.</p>
+
+        <h2>4. Diagnóstico Fiscal: DRU vs. Reserva de Contingência (0Z00)</h2>
+        <p>A auditoria matemática comprova que, em 2025 e 2026, a DRU retirou exatamente <strong>30,00%</strong> da parcela federal bruta (R$ 142,85 milhões em 2025 e R$ 154,41 milhões em 2026), preservando intactos os 80,36% pertencentes a Estados, DF e Municípios. Mesmo após esse desconto, a Fonte 1066 manteve <strong>R$ 83,95 milhões</strong> na LOA 2026 e <strong>R$ 86,98 milhões</strong> no PLOA 2027 (somados ingressos e superávits na UO 53101).</p>
+        <p>Contudo, na elaboração do orçamento, <strong>99,18%</strong> (2026) e <strong>99,75%</strong> (PLOA 2027) desses recursos já nascem alocados na Ação <strong>0Z00 (Reserva de Contingência Financeira)</strong>. Como a Reserva 0Z00 não autoriza execução de despesas, os recursos ficam contabilmente imobilizados para gerar colchão de resultado primário.</p>
+
+        <h2>5. Recomendações de Política Pública</h2>
+        <ul>
+          <li><strong>Curto prazo (Desbloqueio de Limite Primário):</strong> Conversão de parcela da disponibilidade já existente na Ação 0Z00 (Fonte 1066) em limite de despesa primária para as Ações 20VS e 20VR, permitindo a execução da PNRH e a regularização de compromissos federativos.</li>
+          <li><strong>Médio prazo (Proteção Orçamentária):</strong> Aperfeiçoamento das diretrizes orçamentárias (Anexo III da LDO) para resguardar as ações finalísticas da CFURH contra limitações de empenho, associado a estudos interinstitucionais sobre a incidência da DRU sobre receitas vinculadas à segurança hídrica.</li>
+          <li><strong>Transparência Ativa:</strong> Manutenção de painéis públicos com rastreabilidade entre arrecadação (ANEEL), partilha (MPO) e execução efetiva (SIOP), fortalecendo o controle social no âmbito do SINGREH.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ==================== ABA 5: VÍDEO TUTORIAL ==================== -->
+    <section id="tab-video" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🎥 Vídeo Tutorial: Como Usar o Painel (Guia para Cidadãos)</div>
+            <div class="card-subtitle">Explicação simples e visual para qualquer pessoa navegar pelos gráficos, usar o simulador, baixar os dados abertos e gerar o relatório em PDF.</div>
+          </div>
+          <a class="btn btn-secondary" href="assets/tutorial_painel_fonte1066.mp4" download>⬇️ Baixar Vídeo (MP4)</a>
+        </div>
+
+        <div class="video-container">
+          <video id="tutorialVideo" controls preload="metadata">
+            <source src="assets/tutorial_painel_fonte1066.mp4" type="video/mp4" />
+            Seu navegador não suporta a reprodução de vídeo HTML5. Você pode baixar o arquivo MP4 acima.
+          </video>
+        </div>
+
+        <div class="chapters-grid">
+          <button class="chapter-btn" onclick="seekVideo(0)">
+            <div class="chapter-time">00:00</div>
+            <div class="chapter-title">1. Boas-vindas e o que é a CFURH</div>
+          </button>
+          <button class="chapter-btn" onclick="seekVideo(8)">
+            <div class="chapter-time">00:08</div>
+            <div class="chapter-title">2. Como ler os KPIs e Gráficos de 10 Anos</div>
+          </button>
+          <button class="chapter-btn" onclick="seekVideo(16)">
+            <div class="chapter-time">00:16</div>
+            <div class="chapter-title">3. O mistério da Reserva 0Z00 e o Simulador</div>
+          </button>
+          <button class="chapter-btn" onclick="seekVideo(24)">
+            <div class="chapter-time">00:24</div>
+            <div class="chapter-title">4. Baixar Dados Abertos e Imprimir PDF</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 6: DADOS ABERTOS & FONTES ==================== -->
+    <section id="tab-dados" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">📂 Datasets Auditados para Download Direto</div>
+            <div class="card-subtitle">Arquivos abertos, limpos e prontos para análise em Excel, Python, R ou Power BI.</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="callout success" style="margin-bottom:0;">
+            <h4>📊 Série Histórica 10 Anos (2017–2026)</h4>
+            <p>Arrecadação CFURH e Ação 20VS com notas metodológicas.</p>
+            <a class="btn btn-primary" style="margin-top:10px;" href="data/serie_10anos_20vs_cfurh_2017_2026.csv" download>⬇️ Baixar CSV (10 Anos)</a>
+          </div>
+          <div class="callout success" style="margin-bottom:0;">
+            <h4>⚖️ Rateio Legal CFURH &amp; DRU (2023–2026)</h4>
+            <p>Todas as parcelas (Estados, Municípios, ANA, FNDCT, MME, 1066, DRU).</p>
+            <a class="btn btn-primary" style="margin-top:10px;" href="data/cfurh_rateio_2023_2026.csv" download>⬇️ Baixar CSV (Rateio)</a>
+          </div>
+          <div class="callout success" style="margin-bottom:0;">
+            <h4>🏦 Execução Fonte 1066 / Reserva 0Z00 (2023–2027)</h4>
+            <p>PLOA, Dotação Atual e Empenhado por ação na UO 53101.</p>
+            <a class="btn btn-primary" style="margin-top:10px;" href="data/fonte1066_siop_2023_2027.csv" download>⬇️ Baixar CSV (SIOP 1066)</a>
+          </div>
+          <div class="callout success" style="margin-bottom:0;">
+            <h4>🧩 Pacote Completo em JSON</h4>
+            <p>Metadados, fontes oficiais e todas as séries consolidadas.</p>
+            <a class="btn btn-primary" style="margin-top:10px;" href="data/dados_consolidados.json" download>⬇️ Baixar JSON Consolidado</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🔗 Fontes Públicas Oficiais Utilizadas</div>
+            <div class="card-subtitle">Links diretos para os portais governamentais e legislação oficial no Portal da Legislação do Planalto e DOU.</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Instituição / Portal</th>
+                <th>Descrição dos Dados</th>
+                <th>Link Oficial</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>SIOP (MPO/SOF)</strong></td><td>Painel do Orçamento Federal — Consulta Livre por Ação (<code>20VS</code>, <code>20VR</code>, <code>0Z00</code>) e Fonte (<code>1066</code>/<code>134</code>)</td><td><a href="https://www1.siop.planejamento.gov.br" target="_blank" rel="noopener">siop.planejamento.gov.br ↗</a></td></tr>
+              <tr><td><strong>ANEEL — CFURH</strong></td><td>Painel Integrado de Dados da CFURH, TAR e Cadernos Temáticos</td><td><a href="https://www.gov.br/aneel/pt-br/assuntos/geracao/compensacao-financeira" target="_blank" rel="noopener">gov.br/aneel (CFURH) ↗</a></td></tr>
+              <tr><td><strong>ANEEL — Dados Abertos</strong></td><td>Bases brutas em CSV e JSON de arrecadação e repasses por usina e município</td><td><a href="https://dadosabertos.aneel.gov.br" target="_blank" rel="noopener">dadosabertos.aneel.gov.br ↗</a></td></tr>
+              <tr><td><strong>Portal da Transparência (CGU)</strong></td><td>Execução de despesas por ação orçamentária e empenhos</td><td><a href="https://portaldatransparencia.gov.br/" target="_blank" rel="noopener">portaldatransparencia.gov.br ↗</a></td></tr>
+              <tr><td><strong>SIGA Brasil (Senado Federal)</strong></td><td>Painéis e séries históricas do Orçamento Geral da União</td><td><a href="https://www12.senado.leg.br/orcamento/sigabrasil" target="_blank" rel="noopener">senado.leg.br/sigabrasil ↗</a></td></tr>
+              <tr><td><strong>Tesouro Transparente</strong></td><td>Receitas públicas, fontes de recursos e transferências constitucionais/legais</td><td><a href="https://www.tesourotransparente.gov.br" target="_blank" rel="noopener">tesourotransparente.gov.br ↗</a></td></tr>
+              <tr><td><strong>ANA</strong></td><td>Relatórios de Conjuntura dos Recursos Hídricos e PNRH</td><td><a href="https://www.gov.br/ana" target="_blank" rel="noopener">gov.br/ana ↗</a></td></tr>
+              <tr><td><strong>Planalto — Legislação</strong></td><td>Leis nº 7.990/89, 8.001/90, 9.433/97, 9.648/98, 13.661/18, LC nº 200/23, EC nº 135/24</td><td><a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc135.htm" target="_blank" rel="noopener">planalto.gov.br (EC 135/2024) ↗</a></td></tr>
+              <tr><td><strong>DOU — CNRH</strong></td><td>Resolução CNRH nº 232/2022 (aprova o PNRH 2022–2040)</td><td><a href="https://www.in.gov.br/en/web/dou/-/resolucao-n-232-de-22-de-marco-de-2022-409696438" target="_blank" rel="noopener">in.gov.br (Resolução 232/2022) ↗</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>Observatório da Fonte 1066 &amp; CFURH (2017–2026)</strong> — Projeto de Transparência Pública com Dados Abertos.</p>
+      <p style="margin-top:6px;">Conformidade integral com a LGPD (Lei nº 13.709/2018) e LAI (Lei nº 12.527/2011). Nenhum dado pessoal ou informação de trâmite interno é exibido.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
