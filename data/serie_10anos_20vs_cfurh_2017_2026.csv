@@ -1,11 +1,11 @@
-ano,cfurh_nacional_bilhoes_brl,fonte_cfurh_nacional,acao_20vs_ploa_brl,acao_20vs_dotacao_inicial_brl,acao_20vs_dotacao_atual_brl,precisao_20vs,nota_metodologica
-2017,1.40,ANEEL / Relatorios Setoriais (TAR R$ 72.20/MWh),500000,500000,500000,Estimativa visual SIOP,Pre-padronizacao (Fonte 134). Reducao da TAR impactou arrecadacao.
-2018,1.50,ANEEL / Instituto Acende Brasil,1120000,3820000,500000,Estimativa visual SIOP,Lei 13.661/2018 alterou rateio subnacional para 65% Municipios e 25% Estados.
-2019,1.81,ANEEL / Balanco Setorial,1520000,3650000,1580000,Estimativa visual SIOP,Pre-padronizacao (Fonte 134).
-2020,1.86,ANEEL / ANA / IPEA,3050000,3050000,4200000,Estimativa visual SIOP,Pico de dotacao atual da Acao 20VS na decada.
-2021,,Painel Integrado ANEEL (TAR R$ 76.00/MWh - consulta direta),1800000,1800000,1620000,Estimativa visual SIOP,Crise hidrica severa; total nacional consolidado requer extracao no Painel ANEEL.
-2022,1.83,ANA / SGB (conferencia recomendada no Painel ANEEL),2500000,2500000,1100000,Estimativa visual SIOP,Ultimo ano antes da padronizacao da Fonte 1066 (Portaria SOF 14.956/2021).
-2023,1.999,LOA / MPO (R$ 1.998.959.323),2000000,2000000,1771000,Exato SIOP,Inicio da Fonte 1066 e do Regime Fiscal Sustentavel (LC 200/2023). 85.77% na Reserva 0Z00.
-2024,2.278,LOA / MPO (R$ 2.277.529.791),432151,432151,323486,Exato SIOP,Ultimo ano sem incidencia de DRU sobre receitas patrimoniais.
-2025,2.424,LOA / MPO (R$ 2.424.133.825),467560,467560,467560,Exato SIOP,Inicio da DRU de 30% sobre receitas patrimoniais (EC 135/2024).
-2026,2.620,LOA / MPO (R$ 2.620.289.715),300000,300000,300000,Exato SIOP,99.18% da Fonte 1066 na UO 53101 retidos na Reserva 0Z00. Ano previsto para revisao do PNRH.
+ano,cfurh_apurado_aneel_brl,cfurh_distribuido_aneel_brl,cfurh_estimativa_loa_mpo_brl,tar_media_brl_mwh,acao_20vs_ploa_total_brl,acao_20vs_empenhado_total_brl,acao_20vs_empenhado_fonte_134_1066_brl,fonte_dados
+2017,1513438297.28,1513438297.28,,72.20,550000.00,531257.00,343757.00,ANEEL (cfurh-geracao.csv) + SIOP SPARQL (Fonte 134)
+2018,1624551664.94,1624551664.94,,74.03,1150659.00,370297.00,370297.00,ANEEL (cfurh-geracao.csv) + SIOP SPARQL (Fonte 134)
+2019,1800794655.73,1800794655.73,,77.38,1560000.00,1519831.00,1153588.00,ANEEL (cfurh-geracao.csv) + SIOP SPARQL (Fonte 134)
+2020,1862576517.29,1862576517.29,,79.62,3060000.00,4178852.00,3005957.00,ANEEL (cfurh-geracao.csv) + SIOP SPARQL (Fonte 134)
+2021,1632875323.11,1632875323.11,,76.00,2000000.00,1780000.00,1530000.00,ANEEL (cfurh-geracao.csv - Crise Hidrica) + SIOP SPARQL (Fonte 134)
+2022,2127288564.19,2125953600.57,,83.78,2500000.00,1113879.00,1113879.00,ANEEL (cfurh-geracao.csv) + SIOP SPARQL (Fonte 134)
+2023,2236626198.20,2235111225.23,1998959323.00,89.79,2000000.00,2171000.00,1771000.00,ANEEL (cfurh-geracao.csv) + MPO/LOA + SIOP SPARQL (Fonte 1066)
+2024,2378403219.23,2376851657.44,2277529791.00,94.45,432151.00,310515.00,310515.00,ANEEL (cfurh-geracao.csv) + MPO/LOA + SIOP SPARQL (Fonte 1066)
+2025,2601481918.16,2600018583.29,2424133825.00,110.54,467560.00,467560.00,467560.00,ANEEL (cfurh-geracao.csv) + MPO/LOA + SIOP SPARQL (Fonte 1066)
+2026,2121803655.46,1507435369.29,2620289715.00,116.26,300000.00,300000.00,300000.00,ANEEL parcial (Jan-Set/2026) + MPO/LOA anual + SIOP SPARQL (Fonte 1066)
