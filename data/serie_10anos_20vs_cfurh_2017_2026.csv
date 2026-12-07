@@ -1,0 +1,11 @@
+ano,cfurh_nacional_bilhoes_brl,fonte_cfurh_nacional,acao_20vs_ploa_brl,acao_20vs_dotacao_inicial_brl,acao_20vs_dotacao_atual_brl,precisao_20vs,nota_metodologica
+2017,1.40,ANEEL / Relatorios Setoriais (TAR R$ 72.20/MWh),500000,500000,500000,Estimativa visual SIOP,Pre-padronizacao (Fonte 134). Reducao da TAR impactou arrecadacao.
+2018,1.50,ANEEL / Instituto Acende Brasil,1120000,3820000,500000,Estimativa visual SIOP,Lei 13.661/2018 alterou rateio subnacional para 65% Municipios e 25% Estados.
+2019,1.81,ANEEL / Balanco Setorial,1520000,3650000,1580000,Estimativa visual SIOP,Pre-padronizacao (Fonte 134).
+2020,1.86,ANEEL / ANA / IPEA,3050000,3050000,4200000,Estimativa visual SIOP,Pico de dotacao atual da Acao 20VS na decada.
+2021,,Painel Integrado ANEEL (TAR R$ 76.00/MWh - consulta direta),1800000,1800000,1620000,Estimativa visual SIOP,Crise hidrica severa; total nacional consolidado requer extracao no Painel ANEEL.
+2022,1.83,ANA / SGB (conferencia recomendada no Painel ANEEL),2500000,2500000,1100000,Estimativa visual SIOP,Ultimo ano antes da padronizacao da Fonte 1066 (Portaria SOF 14.956/2021).
+2023,1.999,LOA / MPO (R$ 1.998.959.323),2000000,2000000,1771000,Exato SIOP,Inicio da Fonte 1066 e do Regime Fiscal Sustentavel (LC 200/2023). 85.77% na Reserva 0Z00.
+2024,2.278,LOA / MPO (R$ 2.277.529.791),432151,432151,323486,Exato SIOP,Ultimo ano sem incidencia de DRU sobre receitas patrimoniais.
+2025,2.424,LOA / MPO (R$ 2.424.133.825),467560,467560,467560,Exato SIOP,Inicio da DRU de 30% sobre receitas patrimoniais (EC 135/2024).
+2026,2.620,LOA / MPO (R$ 2.620.289.715),300000,300000,300000,Exato SIOP,99.18% da Fonte 1066 na UO 53101 retidos na Reserva 0Z00. Ano previsto para revisao do PNRH.
