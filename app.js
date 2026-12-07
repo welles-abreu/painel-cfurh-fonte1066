@@ -1,0 +1,192 @@
+// Navegação por Abas
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  const panel = document.getElementById('tab-' + tabId);
+  if (panel) panel.classList.add('active');
+  const btn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+  if (btn) btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Controle de Capítulos do Vídeo Tutorial
+function seekVideo(seconds) {
+  const video = document.getElementById('tutorialVideo');
+  if (video) {
+    video.currentTime = seconds;
+    video.play().catch(() => {});
+  }
+}
+
+// Simulador Didático R$ 100
+const simData = {
+  pre: {
+    note: '<strong>Até 2024 (Sem DRU):</strong> De cada R$ 100 pagos pelas hidrelétricas, R$ 80,36 iam para Estados e Municípios e R$ 19,64 para a União (sendo R$ 2,68 para a Fonte 1066 — Gestão das Águas).',
+    segments: [
+      { label: 'Municípios (58,04%)', pct: 58.04, color: '#0369a1' },
+      { label: 'Estados/DF (22,32%)', pct: 22.32, color: '#0284c7' },
+      { label: 'ANA (10,71%)', pct: 10.71, color: '#0d9488' },
+      { label: 'FNDCT (3,57%)', pct: 3.57, color: '#6366f1' },
+      { label: 'MME (2,68%)', pct: 2.68, color: '#8b5cf6' },
+      { label: 'Fonte 1066 (2,68%)', pct: 2.68, color: '#d97706' }
+    ]
+  },
+  pos: {
+    note: '<strong>A partir de 2025 (Com DRU de 30% na União — EC nº 135/2024):</strong> Estados e Municípios continuam protegidos com R$ 80,36. Já a parcela da União sofre corte de 30% (R$ 5,89 vão para o Tesouro livre / DRU). A Fonte 1066 cai para R$ 1,88 a cada R$ 100 — e 99,18% disso ainda fica retido na Reserva 0Z00!',
+    segments: [
+      { label: 'Municípios (58,04%)', pct: 58.04, color: '#0369a1' },
+      { label: 'Estados/DF (22,32%)', pct: 22.32, color: '#0284c7' },
+      { label: 'ANA (7,50%)', pct: 7.50, color: '#0d9488' },
+      { label: 'DRU Tesouro (5,89%)', pct: 5.89, color: '#dc2626' },
+      { label: 'FNDCT (2,50%)', pct: 2.50, color: '#6366f1' },
+      { label: 'MME (1,88%)', pct: 1.88, color: '#8b5cf6' },
+      { label: 'Fonte 1066 (1,87%)', pct: 1.87, color: '#d97706' }
+    ]
+  }
+};
+
+function setSimMode(mode) {
+  const data = simData[mode];
+  const bar = document.getElementById('simBar');
+  const legend = document.getElementById('simLegend');
+  const note = document.getElementById('simNote');
+
+  document.getElementById('btnSimPre').className = mode === 'pre' ? 'btn btn-primary' : 'btn btn-secondary';
+  document.getElementById('btnSimPos').className = mode === 'pos' ? 'btn btn-primary' : 'btn btn-secondary';
+
+  bar.innerHTML = data.segments.map(s =>
+    `<div class="sim-seg" style="width:${s.pct}%; background:${s.color};" title="${s.label}: R$ ${s.pct.toFixed(2)}">${s.pct >= 7 ? 'R$ ' + s.pct.toFixed(1) : ''}</div>`
+  ).join('');
+
+  legend.innerHTML = data.segments.map(s =>
+    `<div class="sim-item"><span class="sim-dot" style="background:${s.color}"></span><div><strong>${s.label}</strong><br/><span>R$ ${s.pct.toFixed(2).replace('.', ',')}</span></div></div>`
+  ).join('');
+
+  note.innerHTML = `<p>${data.note}</p>`;
+}
+
+// Inicialização dos Gráficos Chart.js
+document.addEventListener('DOMContentLoaded', () => {
+  setSimMode('pos');
+
+  if (typeof Chart === 'undefined') return;
+
+  Chart.defaults.font.family = "'Inter', sans-serif";
+  Chart.defaults.color = '#334155';
+
+  // Gráfico 1: Arrecadação CFURH 10 anos
+  new Chart(document.getElementById('chartCfurh10y'), {
+    type: 'bar',
+    data: {
+      labels: ['2017', '2018', '2019', '2020', '2021*', '2022', '2023', '2024', '2025', '2026'],
+      datasets: [{
+        label: 'Arrecadação / Estimativa CFURH (R$ Bilhões)',
+        data: [1.40, 1.50, 1.81, 1.86, null, 1.83, 1.999, 2.278, 2.424, 2.620],
+        backgroundColor: (ctx) => ctx.dataIndex >= 6 ? '#0369a1' : '#38bdf8',
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => ctx.raw === null ? 'Consultar Painel Integrado ANEEL' : `R$ ${ctx.raw.toFixed(3)} bilhões`
+          }
+        }
+      },
+      scales: {
+        y: { beginAtZero: true, title: { display: true, text: 'R$ Bilhões' } }
+      }
+    }
+  });
+
+  // Gráfico 2: Ação 20VS 10 anos + PLOA 2027
+  new Chart(document.getElementById('chart20vs10y'), {
+    type: 'line',
+    data: {
+      labels: ['2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026', '2027*'],
+      datasets: [
+        {
+          label: 'PLOA (R$ mil)',
+          data: [500, 1120, 1520, 3050, 1800, 2500, 2000, 432.15, 467.56, 300, 94.08],
+          borderColor: '#0284c7',
+          backgroundColor: 'rgba(2, 132, 199, 0.1)',
+          tension: 0.25,
+          fill: false
+        },
+        {
+          label: 'Dotação Atual (R$ mil)',
+          data: [500, 500, 1580, 4200, 1620, 1100, 1771, 323.49, 467.56, 300, null],
+          borderColor: '#dc2626',
+          backgroundColor: 'rgba(220, 38, 38, 0.12)',
+          borderWidth: 3,
+          tension: 0.25,
+          fill: true
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        y: { beginAtZero: true, title: { display: true, text: 'R$ Mil' } }
+      }
+    }
+  });
+
+  // Gráfico 3: Funil 0Z00 vs Finalísticas (UO 53101, Fonte 1066)
+  new Chart(document.getElementById('chartFunil0z00'), {
+    type: 'bar',
+    data: {
+      labels: ['2023 (PLOA)', '2024 (PLOA)', '2025 (PLOA)', '2026 (LOA)', '2027 (PLOA)'],
+      datasets: [
+        {
+          label: 'Reserva 0Z00 (R$ Milhões)',
+          data: [72.32, 93.31, 107.59, 83.26, 86.77],
+          backgroundColor: '#dc2626',
+          borderRadius: 4
+        },
+        {
+          label: 'Ações Finalísticas 20VR+20VS (R$ Milhões)',
+          data: [12.00, 4.75, 1.26, 0.69, 0.21],
+          backgroundColor: '#059669',
+          borderRadius: 4
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: { stacked: true },
+        y: { stacked: true, beginAtZero: true, title: { display: true, text: 'R$ Milhões' } }
+      }
+    }
+  });
+
+  // Gráfico 4: Rateio Legal + DRU (2023-2026)
+  new Chart(document.getElementById('chartRateioDru'), {
+    type: 'bar',
+    data: {
+      labels: ['2023', '2024', '2025', '2026'],
+      datasets: [
+        { label: 'Estados/DF/Mun (1234)', data: [1606.31, 1830.16, 1947.96, 2105.59], backgroundColor: '#0369a1' },
+        { label: 'ANA (1071)', data: [214.17, 244.02, 181.81, 196.52], backgroundColor: '#0d9488' },
+        { label: 'FNDCT + MME', data: [124.93, 142.35, 106.06, 114.64], backgroundColor: '#6366f1' },
+        { label: 'Fonte 1066 (PNRH)', data: [53.54, 61.01, 45.45, 49.13], backgroundColor: '#d97706' },
+        { label: 'DRU (Fonte 1000)', data: [0, 0, 142.85, 154.41], backgroundColor: '#dc2626' }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: { stacked: true },
+        y: { stacked: true, beginAtZero: true, title: { display: true, text: 'R$ Milhões' } }
+      }
+    }
+  });
+});
