@@ -1,0 +1,40 @@
+name: Atualização Diária — Fonte 1066 & CFURH
+
+on:
+  schedule:
+    # Executa todos os dias às 06:00 (Horário de Brasília / 09:00 UTC)
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar-dados:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependências
+        run: pip install pandas
+
+      - name: Executar coleta SIOP & ANEEL e auditoria LGPD
+        run: python scripts/atualizar_dados.py
+
+      - name: Publicar alterações se houver novos dados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --staged --quiet; then
+            echo "Nenhuma alteração nos dados hoje."
+          else
+            git commit -m "chore(data): atualização diária automática SIOP/ANEEL"
+            git push
+          fi
