@@ -3,37 +3,211 @@
     "titulo": "Observatório da Fonte 1066 e CFURH (2017-2026)",
     "descricao": "Dados públicos consolidados e auditados diretamente das bases oficiais da ANEEL (cfurh-geracao.csv, atualizado em 05/12/2026), SIOP SPARQL e MPO/LOA.",
     "conformidade": "100% dados públicos (ANEEL, SIOP, MPO, Tesouro Nacional, Planalto). Sem dados pessoais (LGPD) e sem informações de processos internos.",
-    "ultima_atualizacao": "2026-12-07"
+    "ultima_atualizacao": "2026-12-08"
   },
   "fontes_oficiais": [
-    { "nome": "SIOP - Painel do Orçamento Federal & SPARQL", "url": "https://www1.siop.planejamento.gov.br" },
-    { "nome": "ANEEL - Compensação Financeira (CFURH)", "url": "https://www.gov.br/aneel/pt-br/assuntos/geracao/compensacao-financeira" },
-    { "nome": "ANEEL - Dados Abertos (cfurh-geracao.csv)", "url": "https://dadosabertos.aneel.gov.br/dataset/cfurh" },
-    { "nome": "Portal da Transparência (CGU)", "url": "https://portaldatransparencia.gov.br/" },
-    { "nome": "Tesouro Transparente", "url": "https://www.tesourotransparente.gov.br" },
-    { "nome": "SIGA Brasil (Senado Federal)", "url": "https://www12.senado.leg.br/orcamento/sigabrasil" },
-    { "nome": "ANA - Agência Nacional de Águas e Saneamento Básico", "url": "https://www.gov.br/ana" }
+    {
+      "nome": "SIOP - Painel do Orçamento Federal & SPARQL",
+      "url": "https://www1.siop.planejamento.gov.br"
+    },
+    {
+      "nome": "ANEEL - Compensação Financeira (CFURH)",
+      "url": "https://www.gov.br/aneel/pt-br/assuntos/geracao/compensacao-financeira"
+    },
+    {
+      "nome": "ANEEL - Dados Abertos (cfurh-geracao.csv)",
+      "url": "https://dadosabertos.aneel.gov.br/dataset/cfurh"
+    },
+    {
+      "nome": "Portal da Transparência (CGU)",
+      "url": "https://portaldatransparencia.gov.br/"
+    },
+    {
+      "nome": "Tesouro Transparente",
+      "url": "https://www.tesourotransparente.gov.br"
+    },
+    {
+      "nome": "SIGA Brasil (Senado Federal)",
+      "url": "https://www12.senado.leg.br/orcamento/sigabrasil"
+    },
+    {
+      "nome": "ANA - Agência Nacional de Águas e Saneamento Básico",
+      "url": "https://www.gov.br/ana"
+    }
   ],
   "serie_10_anos": [
-    { "ano": 2017, "cfurh_aneel_brl": 1513438297.28, "cfurh_loa_brl": null, "tar_media": 72.20, "acao_20vs_ploa": 550000, "acao_20vs_emp_total": 531257, "acao_20vs_emp_134_1066": 343757 },
-    { "ano": 2018, "cfurh_aneel_brl": 1624551664.94, "cfurh_loa_brl": null, "tar_media": 74.03, "acao_20vs_ploa": 1150659, "acao_20vs_emp_total": 370297, "acao_20vs_emp_134_1066": 370297 },
-    { "ano": 2019, "cfurh_aneel_brl": 1800794655.73, "cfurh_loa_brl": null, "tar_media": 77.38, "acao_20vs_ploa": 1560000, "acao_20vs_emp_total": 1519831, "acao_20vs_emp_134_1066": 1153588 },
-    { "ano": 2020, "cfurh_aneel_brl": 1862576517.29, "cfurh_loa_brl": null, "tar_media": 79.62, "acao_20vs_ploa": 3060000, "acao_20vs_emp_total": 4178852, "acao_20vs_emp_134_1066": 3005957 },
-    { "ano": 2021, "cfurh_aneel_brl": 1632875323.11, "cfurh_loa_brl": null, "tar_media": 76.00, "acao_20vs_ploa": 2000000, "acao_20vs_emp_total": 1780000, "acao_20vs_emp_134_1066": 1530000 },
-    { "ano": 2022, "cfurh_aneel_brl": 2127288564.19, "cfurh_loa_brl": null, "tar_media": 83.78, "acao_20vs_ploa": 2500000, "acao_20vs_emp_total": 1113879, "acao_20vs_emp_134_1066": 1113879 },
-    { "ano": 2023, "cfurh_aneel_brl": 2236626198.20, "cfurh_loa_brl": 1998959323.00, "tar_media": 89.79, "acao_20vs_ploa": 2000000, "acao_20vs_emp_total": 2171000, "acao_20vs_emp_134_1066": 1771000 },
-    { "ano": 2024, "cfurh_aneel_brl": 2378403219.23, "cfurh_loa_brl": 2277529791.00, "tar_media": 94.45, "acao_20vs_ploa": 432151, "acao_20vs_emp_total": 310515, "acao_20vs_emp_134_1066": 310515 },
-    { "ano": 2025, "cfurh_aneel_brl": 2601481918.16, "cfurh_loa_brl": 2424133825.00, "tar_media": 110.54, "acao_20vs_ploa": 467560, "acao_20vs_emp_total": 467560, "acao_20vs_emp_134_1066": 467560 },
-    { "ano": 2026, "cfurh_aneel_brl": 2121803655.46, "cfurh_loa_brl": 2620289715.00, "tar_media": 116.26, "acao_20vs_ploa": 300000, "acao_20vs_emp_total": 300000, "acao_20vs_emp_134_1066": 300000, "nota_2026": "ANEEL apurado parcial Jan-Set/2026; LOA/MPO estimativa anual" }
+    {
+      "ano": 2017,
+      "cfurh_aneel_brl": 1513438297.28,
+      "cfurh_loa_brl": null,
+      "tar_media": 72.2,
+      "acao_20vs_ploa": 550000.0,
+      "acao_20vs_emp_total": 531257.0,
+      "acao_20vs_emp_134_1066": 343757.0
+    },
+    {
+      "ano": 2018,
+      "cfurh_aneel_brl": 1624551664.94,
+      "cfurh_loa_brl": null,
+      "tar_media": 74.03,
+      "acao_20vs_ploa": 1150659.0,
+      "acao_20vs_emp_total": 370297.0,
+      "acao_20vs_emp_134_1066": 370297.0
+    },
+    {
+      "ano": 2019,
+      "cfurh_aneel_brl": 1800794655.73,
+      "cfurh_loa_brl": null,
+      "tar_media": 77.38,
+      "acao_20vs_ploa": 1560000.0,
+      "acao_20vs_emp_total": 1519830.0,
+      "acao_20vs_emp_134_1066": 1153588.0
+    },
+    {
+      "ano": 2020,
+      "cfurh_aneel_brl": 1862576517.29,
+      "cfurh_loa_brl": null,
+      "tar_media": 79.62,
+      "acao_20vs_ploa": 3060000.0,
+      "acao_20vs_emp_total": 4178852.0,
+      "acao_20vs_emp_134_1066": 3005957.0
+    },
+    {
+      "ano": 2021,
+      "cfurh_aneel_brl": 1632875323.11,
+      "cfurh_loa_brl": null,
+      "tar_media": 76.0,
+      "acao_20vs_ploa": 2000000.0,
+      "acao_20vs_emp_total": 1780000.0,
+      "acao_20vs_emp_134_1066": 1530000.0
+    },
+    {
+      "ano": 2022,
+      "cfurh_aneel_brl": 2127288564.19,
+      "cfurh_loa_brl": null,
+      "tar_media": 83.78,
+      "acao_20vs_ploa": 2500000.0,
+      "acao_20vs_emp_total": 1113879.0,
+      "acao_20vs_emp_134_1066": 1113879.0
+    },
+    {
+      "ano": 2023,
+      "cfurh_aneel_brl": 2236626198.2,
+      "cfurh_loa_brl": 1998959323.0,
+      "tar_media": 89.79,
+      "acao_20vs_ploa": 2000000.0,
+      "acao_20vs_emp_total": 2171000.0,
+      "acao_20vs_emp_134_1066": 1771000.0
+    },
+    {
+      "ano": 2024,
+      "cfurh_aneel_brl": 2378403219.23,
+      "cfurh_loa_brl": 2277529791.0,
+      "tar_media": 94.45,
+      "acao_20vs_ploa": 432151.0,
+      "acao_20vs_emp_total": 310515.0,
+      "acao_20vs_emp_134_1066": 310515.0
+    },
+    {
+      "ano": 2025,
+      "cfurh_aneel_brl": 2601481918.16,
+      "cfurh_loa_brl": 2424133825.0,
+      "tar_media": 110.54,
+      "acao_20vs_ploa": 467560.0,
+      "acao_20vs_emp_total": 467560.0,
+      "acao_20vs_emp_134_1066": 467560.0
+    },
+    {
+      "ano": 2026,
+      "cfurh_aneel_brl": 2121803655.46,
+      "cfurh_loa_brl": 2620289715.0,
+      "tar_media": 116.26,
+      "acao_20vs_ploa": 300000.0,
+      "acao_20vs_emp_total": 300000.0,
+      "acao_20vs_emp_134_1066": 300000.0,
+      "nota_2026": "ANEEL apurado parcial Jan-Set/2026; LOA/MPO estimativa anual"
+    }
   ],
   "fonte_1066_uo_53101": [
-    { "ano": 2023, "estagio": "PLOA", "reserva_0z00": 72316377, "acao_20vr": 10000000, "acao_20vs": 2000000, "acao_21hx": 0, "total": 84316377, "pct_0z00": 85.77 },
-    { "ano": 2023, "estagio": "Atual", "reserva_0z00": 72316377, "acao_20vr": 1098655, "acao_20vs": 1771000, "acao_21hx": 0, "total": 75186032, "pct_0z00": 96.18 },
-    { "ano": 2024, "estagio": "PLOA", "reserva_0z00": 93311789, "acao_20vr": 4321493, "acao_20vs": 432151, "acao_21hx": 0, "total": 98065433, "pct_0z00": 95.15 },
-    { "ano": 2024, "estagio": "Atual", "reserva_0z00": 93604657, "acao_20vr": 3094949, "acao_20vs": 323486, "acao_21hx": 0, "total": 97023092, "pct_0z00": 96.48 },
-    { "ano": 2025, "estagio": "PLOA", "reserva_0z00": 107592318, "acao_20vr": 696810, "acao_20vs": 467560, "acao_21hx": 100000, "total": 108856688, "pct_0z00": 98.84 },
-    { "ano": 2025, "estagio": "Atual", "reserva_0z00": 74935311, "acao_20vr": 696810, "acao_20vs": 467560, "acao_21hx": 0, "total": 76099681, "pct_0z00": 98.47 },
-    { "ano": 2026, "estagio": "LOA", "reserva_0z00": 83256171, "acao_20vr": 392464, "acao_20vs": 300000, "acao_21hx": 0, "total": 83948635, "pct_0z00": 99.18 },
-    { "ano": 2027, "estagio": "PLOA", "reserva_0z00": 86765494, "acao_20vr": 120167, "acao_20vs": 94075, "acao_21hx": 0, "total": 86979736, "pct_0z00": 99.75 }
+    {
+      "ano": 2023,
+      "estagio": "PLOA",
+      "reserva_0z00": 72316377,
+      "acao_20vr": 10000000,
+      "acao_20vs": 2000000,
+      "acao_21hx": 0,
+      "total": 84316377,
+      "pct_0z00": 85.77
+    },
+    {
+      "ano": 2023,
+      "estagio": "Atual",
+      "reserva_0z00": 72316377,
+      "acao_20vr": 1098655,
+      "acao_20vs": 1771000,
+      "acao_21hx": 0,
+      "total": 75186032,
+      "pct_0z00": 96.18
+    },
+    {
+      "ano": 2024,
+      "estagio": "PLOA",
+      "reserva_0z00": 93311789,
+      "acao_20vr": 4321493,
+      "acao_20vs": 432151,
+      "acao_21hx": 0,
+      "total": 98065433,
+      "pct_0z00": 95.15
+    },
+    {
+      "ano": 2024,
+      "estagio": "Atual",
+      "reserva_0z00": 93604657,
+      "acao_20vr": 3094949,
+      "acao_20vs": 323486,
+      "acao_21hx": 0,
+      "total": 97023092,
+      "pct_0z00": 96.48
+    },
+    {
+      "ano": 2025,
+      "estagio": "PLOA",
+      "reserva_0z00": 107592318,
+      "acao_20vr": 696810,
+      "acao_20vs": 467560,
+      "acao_21hx": 100000,
+      "total": 108856688,
+      "pct_0z00": 98.84
+    },
+    {
+      "ano": 2025,
+      "estagio": "Atual",
+      "reserva_0z00": 74935311,
+      "acao_20vr": 696810,
+      "acao_20vs": 467560,
+      "acao_21hx": 0,
+      "total": 76099681,
+      "pct_0z00": 98.47
+    },
+    {
+      "ano": 2026,
+      "estagio": "LOA",
+      "reserva_0z00": 83256171,
+      "acao_20vr": 392464,
+      "acao_20vs": 300000,
+      "acao_21hx": 0,
+      "total": 83948635,
+      "pct_0z00": 99.18
+    },
+    {
+      "ano": 2027,
+      "estagio": "PLOA",
+      "reserva_0z00": 86765494,
+      "acao_20vr": 120167,
+      "acao_20vs": 94075,
+      "acao_21hx": 0,
+      "total": 86979736,
+      "pct_0z00": 99.75
+    }
   ]
 }
