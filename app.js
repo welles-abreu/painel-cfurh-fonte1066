@@ -65,9 +65,41 @@ function setSimMode(mode) {
   note.innerHTML = `<p>${data.note}</p>`;
 }
 
-// Inicialização dos Gráficos Chart.js
-document.addEventListener('DOMContentLoaded', () => {
+// Inicialização dos Gráficos Chart.js e Status de Atualização Diária
+document.addEventListener('DOMContentLoaded', async () => {
   setSimMode('pos');
+
+  // Valores padrão (fallback caso aberto via file://)
+  let cfurh10y = [1.513, 1.625, 1.801, 1.863, 1.633, 2.127, 2.237, 2.378, 2.601, 2.620];
+  let vsPloa = [550.0, 1150.66, 1560.0, 3060.0, 2000.0, 2500.0, 2000.0, 432.15, 467.56, 300.0, 94.08];
+  let vsEmp = [343.76, 370.30, 1153.59, 3005.96, 1530.0, 1113.88, 1771.0, 310.52, 467.56, 300.0, null];
+
+  try {
+    const [resData, resStatus] = await Promise.all([
+      fetch('data/dados_consolidados.json?v=' + Date.now()),
+      fetch('data/ultima_atualizacao.json?v=' + Date.now())
+    ]);
+    if (resData.ok) {
+      const json = await resData.json();
+      if (Array.isArray(json.serie_10_anos) && json.serie_10_anos.length === 10) {
+        cfurh10y = json.serie_10_anos.map((d, i) => {
+          if (i === 9 && d.cfurh_loa_brl) return +(d.cfurh_loa_brl / 1e9).toFixed(3);
+          return d.cfurh_aneel_brl ? +(d.cfurh_aneel_brl / 1e9).toFixed(3) : cfurh10y[i];
+        });
+        vsPloa = [...json.serie_10_anos.map(d => +(d.acao_20vs_ploa / 1000).toFixed(2)), 94.08];
+        vsEmp = [...json.serie_10_anos.map(d => +(d.acao_20vs_emp_134_1066 / 1000).toFixed(2)), null];
+      }
+    }
+    if (resStatus.ok) {
+      const st = await resStatus.json();
+      const el = document.getElementById('syncStatus');
+      if (el && st.ultima_verificacao) {
+        el.textContent = `🔄 Rotina diária automática (SIOP & ANEEL) • Última verificação: ${st.ultima_verificacao}`;
+      }
+    }
+  } catch (_) {
+    // Mantém fallback estático se aberto localmente sem servidor HTTP
+  }
 
   if (typeof Chart === 'undefined') return;
 
@@ -81,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
       labels: ['2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026*'],
       datasets: [{
         label: 'Arrecadação CFURH Apurada ANEEL / LOA 2026 (R$ Bilhões)',
-        data: [1.513, 1.625, 1.801, 1.863, 1.633, 2.127, 2.237, 2.378, 2.601, 2.620],
+        data: cfurh10y,
         backgroundColor: (ctx) => {
           if (ctx.dataIndex === 4) return '#f59e0b'; // destaque 2021 crise hídrica
           return ctx.dataIndex >= 6 ? '#0369a1' : '#38bdf8';
@@ -97,8 +129,8 @@ document.addEventListener('DOMContentLoaded', () => {
         tooltip: {
           callbacks: {
             label: (ctx) => {
-              if (ctx.dataIndex === 4) return 'R$ 1,633 bilhão (ANEEL oficial — crise hídrica)';
-              if (ctx.dataIndex === 9) return 'R$ 2,620 bilhões (Estimativa LOA/MPO; R$ 2,122 bi apurados ANEEL jan–set)';
+              if (ctx.dataIndex === 4) return `R$ ${ctx.raw.toFixed(3)} bilhão (ANEEL oficial — crise hídrica)`;
+              if (ctx.dataIndex === 9) return `R$ ${ctx.raw.toFixed(3)} bilhões (Estimativa LOA/MPO; apuração ANEEL em curso)`;
               return `R$ ${ctx.raw.toFixed(3)} bilhões (ANEEL oficial)`;
             }
           }
@@ -118,7 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
       datasets: [
         {
           label: 'PLOA Total (R$ mil)',
-          data: [550.0, 1150.66, 1560.0, 3060.0, 2000.0, 2500.0, 2000.0, 432.15, 467.56, 300.0, 94.08],
+          data: vsPloa,
           borderColor: '#0284c7',
           backgroundColor: 'rgba(2, 132, 199, 0.1)',
           tension: 0.25,
@@ -126,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         {
           label: 'Empenhado Fonte 134 / 1066 (R$ mil)',
-          data: [343.76, 370.30, 1153.59, 3005.96, 1530.0, 1113.88, 1771.0, 310.52, 467.56, 300.0, null],
+          data: vsEmp,
           borderColor: '#dc2626',
           backgroundColor: 'rgba(220, 38, 38, 0.12)',
           borderWidth: 3,
