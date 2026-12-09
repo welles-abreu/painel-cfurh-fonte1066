@@ -5,13 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Observatório da Fonte 1066 &amp; CFURH (2017–2026) | Transparência Hídrica</title>
   <meta name="description" content="Painel interativo, auditoria de 10 anos, infográfico multiagêntico, relatório executivo em PDF e dados abertos sobre a Fonte 1066 e a CFURH no Orçamento Federal." />
+  <link rel="canonical" href="https://welles-abreu.github.io/painel-cfurh-fonte1066/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Observatório da Fonte 1066 &amp; CFURH (2017–2026)" />
+  <meta property="og:description" content="Painel interativo, auditoria de 10 anos, infográfico multiagêntico, relatório executivo em PDF e dados abertos sobre a Fonte 1066 e a CFURH no Orçamento Federal." />
+  <meta property="og:url" content="https://welles-abreu.github.io/painel-cfurh-fonte1066/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=2" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" integrity="sha384-JUh163oCRItcbPme8pYnROHQMC6fNKTBWtRG3I3I0erJkzNgL7uxKlNwcrcFKeqF" crossorigin="anonymous"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
   <header class="topbar">
     <div class="container">
       <div>
@@ -20,18 +28,19 @@
         <p>Análise técnica de 10 anos sobre a arrecadação dos "royalties da água" (CFURH) e a execução da Fonte Orçamentária 1066 no financiamento da Política Nacional de Recursos Hídricos.</p>
         <div id="syncStatus" style="margin-top:8px; font-size:0.8rem; opacity:0.9;">🔄 Rotina diária automática (SIOP &amp; ANEEL) • Carregando status...</div>
       </div>
-      <nav class="topbar-nav" aria-label="Navegação principal do painel">
-        <button class="tab-btn active" data-tab="painel" onclick="switchTab('painel')">📊 Painel 10 Anos</button>
-        <button class="tab-btn" data-tab="auditoria" onclick="switchTab('auditoria')">🔍 Auditoria &amp; Análise Técnica</button>
-        <button class="tab-btn" data-tab="infografico" onclick="switchTab('infografico')">🤖 Infográfico Multiagêntico</button>
-        <button class="tab-btn" data-tab="relatorio" onclick="switchTab('relatorio')">📑 Relatório Executivo (PDF)</button>
-        <button class="tab-btn" data-tab="video" onclick="switchTab('video')">🎥 Vídeo Tutorial</button>
-        <button class="tab-btn" data-tab="dados" onclick="switchTab('dados')">📂 Dados Abertos &amp; Fontes</button>
+      <nav class="topbar-nav" role="tablist" aria-label="Navegação principal do painel">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="painel" onclick="switchTab('painel')">📊 Painel 10 Anos</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="auditoria" onclick="switchTab('auditoria')">🔍 Auditoria &amp; Análise Técnica</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="infografico" onclick="switchTab('infografico')">🤖 Infográfico Multiagêntico</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="relatorio" onclick="switchTab('relatorio')">📑 Relatório Executivo (PDF)</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="video" onclick="switchTab('video')">🎥 Vídeo Tutorial</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="dados" onclick="switchTab('dados')">📂 Dados Abertos &amp; Fontes</button>
       </nav>
     </div>
   </header>
 
-  <main class="container">
+  <main id="main-content" class="container">
+    <div id="dataStatusBanner" class="callout warning" style="display:none; margin-top:16px;" role="status" aria-live="polite"></div>
     <!-- ==================== ABA 1: PAINEL 10 ANOS ==================== -->
     <section id="tab-painel" class="tab-panel active">
       <div class="callout">
@@ -337,6 +346,11 @@
         <div style="margin-top:24px; background:var(--surface-alt); border:1px solid var(--border); border-radius:12px; padding:20px;">
           <h4 style="color:var(--primary-dark); margin-bottom:12px;">🛡️ Pipeline de Blindagem de Dados (LGPD &amp; LAI)</h4>
           <svg viewBox="0 0 920 150" width="100%" style="max-width:920px; display:block; margin:0 auto;" role="img" aria-label="Diagrama de fluxo de dados públicos e blindagem LGPD">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+              </marker>
+            </defs>
             <rect x="10" y="30" width="190" height="90" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
             <text x="105" y="65" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0c4a6e">Bases Públicas</text>
             <text x="105" y="85" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#334155">SIOP • MPO • ANEEL</text>
@@ -520,15 +534,15 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong>SIOP (MPO/SOF)</strong></td><td>Painel do Orçamento Federal — Consulta Livre por Ação (<code>20VS</code>, <code>20VR</code>, <code>0Z00</code>) e Fonte (<code>1066</code>/<code>134</code>)</td><td><a href="https://www1.siop.planejamento.gov.br" target="_blank" rel="noopener">siop.planejamento.gov.br ↗</a></td></tr>
-              <tr><td><strong>ANEEL — CFURH</strong></td><td>Painel Integrado de Dados da CFURH, TAR e Cadernos Temáticos</td><td><a href="https://www.gov.br/aneel/pt-br/assuntos/geracao/compensacao-financeira" target="_blank" rel="noopener">gov.br/aneel (CFURH) ↗</a></td></tr>
-              <tr><td><strong>ANEEL — Dados Abertos</strong></td><td>Bases brutas em CSV e JSON de arrecadação e repasses por usina e município</td><td><a href="https://dadosabertos.aneel.gov.br" target="_blank" rel="noopener">dadosabertos.aneel.gov.br ↗</a></td></tr>
-              <tr><td><strong>Portal da Transparência (CGU)</strong></td><td>Execução de despesas por ação orçamentária e empenhos</td><td><a href="https://portaldatransparencia.gov.br/" target="_blank" rel="noopener">portaldatransparencia.gov.br ↗</a></td></tr>
-              <tr><td><strong>SIGA Brasil (Senado Federal)</strong></td><td>Painéis e séries históricas do Orçamento Geral da União</td><td><a href="https://www12.senado.leg.br/orcamento/sigabrasil" target="_blank" rel="noopener">senado.leg.br/sigabrasil ↗</a></td></tr>
-              <tr><td><strong>Tesouro Transparente</strong></td><td>Receitas públicas, fontes de recursos e transferências constitucionais/legais</td><td><a href="https://www.tesourotransparente.gov.br" target="_blank" rel="noopener">tesourotransparente.gov.br ↗</a></td></tr>
-              <tr><td><strong>ANA</strong></td><td>Relatórios de Conjuntura dos Recursos Hídricos e PNRH</td><td><a href="https://www.gov.br/ana" target="_blank" rel="noopener">gov.br/ana ↗</a></td></tr>
-              <tr><td><strong>Planalto — Legislação</strong></td><td>Leis nº 7.990/89, 8.001/90, 9.433/97, 9.648/98, 13.661/18, LC nº 200/23, EC nº 135/24</td><td><a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc135.htm" target="_blank" rel="noopener">planalto.gov.br (EC 135/2024) ↗</a></td></tr>
-              <tr><td><strong>DOU — CNRH</strong></td><td>Resolução CNRH nº 232/2022 (aprova o PNRH 2022–2040)</td><td><a href="https://www.in.gov.br/en/web/dou/-/resolucao-n-232-de-22-de-marco-de-2022-409696438" target="_blank" rel="noopener">in.gov.br (Resolução 232/2022) ↗</a></td></tr>
+              <tr><td><strong>SIOP (MPO/SOF)</strong></td><td>Painel do Orçamento Federal — Consulta Livre por Ação (<code>20VS</code>, <code>20VR</code>, <code>0Z00</code>) e Fonte (<code>1066</code>/<code>134</code>)</td><td><a href="https://www1.siop.planejamento.gov.br" target="_blank" rel="noopener noreferrer">siop.planejamento.gov.br ↗</a></td></tr>
+              <tr><td><strong>ANEEL — CFURH</strong></td><td>Painel Integrado de Dados da CFURH, TAR e Cadernos Temáticos</td><td><a href="https://www.gov.br/aneel/pt-br/assuntos/geracao/compensacao-financeira" target="_blank" rel="noopener noreferrer">gov.br/aneel (CFURH) ↗</a></td></tr>
+              <tr><td><strong>ANEEL — Dados Abertos</strong></td><td>Bases brutas em CSV e JSON de arrecadação e repasses por usina e município</td><td><a href="https://dadosabertos.aneel.gov.br" target="_blank" rel="noopener noreferrer">dadosabertos.aneel.gov.br ↗</a></td></tr>
+              <tr><td><strong>Portal da Transparência (CGU)</strong></td><td>Execução de despesas por ação orçamentária e empenhos</td><td><a href="https://portaldatransparencia.gov.br/" target="_blank" rel="noopener noreferrer">portaldatransparencia.gov.br ↗</a></td></tr>
+              <tr><td><strong>SIGA Brasil (Senado Federal)</strong></td><td>Painéis e séries históricas do Orçamento Geral da União</td><td><a href="https://www12.senado.leg.br/orcamento/sigabrasil" target="_blank" rel="noopener noreferrer">senado.leg.br/sigabrasil ↗</a></td></tr>
+              <tr><td><strong>Tesouro Transparente</strong></td><td>Receitas públicas, fontes de recursos e transferências constitucionais/legais</td><td><a href="https://www.tesourotransparente.gov.br" target="_blank" rel="noopener noreferrer">tesourotransparente.gov.br ↗</a></td></tr>
+              <tr><td><strong>ANA</strong></td><td>Relatórios de Conjuntura dos Recursos Hídricos e PNRH</td><td><a href="https://www.gov.br/ana" target="_blank" rel="noopener noreferrer">gov.br/ana ↗</a></td></tr>
+              <tr><td><strong>Planalto — Legislação</strong></td><td>Leis nº 7.990/89, 8.001/90, 9.433/97, 9.648/98, 13.661/18, LC nº 200/23, EC nº 135/24</td><td><a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc135.htm" target="_blank" rel="noopener noreferrer">planalto.gov.br (EC 135/2024) ↗</a></td></tr>
+              <tr><td><strong>DOU — CNRH</strong></td><td>Resolução CNRH nº 232/2022 (aprova o PNRH 2022–2040)</td><td><a href="https://www.in.gov.br/en/web/dou/-/resolucao-n-232-de-22-de-marco-de-2022-409696438" target="_blank" rel="noopener noreferrer">in.gov.br (Resolução 232/2022) ↗</a></td></tr>
             </tbody>
           </table>
         </div>

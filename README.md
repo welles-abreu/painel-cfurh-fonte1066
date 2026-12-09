@@ -1,5 +1,7 @@
 # Observatório da Fonte 1066 & CFURH (2017–2026)
 
+🌐 **Painel publicado:** [https://welles-abreu.github.io/painel-cfurh-fonte1066/](https://welles-abreu.github.io/painel-cfurh-fonte1066/)
+
 Painel interativo, auditoria técnica de 10 anos, infográfico multiagêntico, relatório executivo pronto para impressão em PDF, vídeo tutorial para cidadãos e dados abertos sobre a **Compensação Financeira pela Utilização de Recursos Hídricos (CFURH)** e a **Fonte Orçamentária 1066** no Orçamento Federal brasileiro.
 
 ## O que você encontra neste projeto
@@ -15,3 +17,16 @@ Painel interativo, auditoria técnica de 10 anos, infográfico multiagêntico, r
 ## Conformidade LGPD e Transparência Pública
 
 Este projeto utiliza **exclusivamente dados públicos oficiais** e observa integralmente a Lei Geral de Proteção de Dados (Lei nº 13.709/2018) e a Lei de Acesso à Informação (Lei nº 12.527/2011). Nenhum dado pessoal ou informação de trâmite administrativo interno é armazenado ou exibido.
+
+## Atualização Automática e Uso do Script
+
+A rotina `scripts/atualizar_dados.py` consulta diariamente o endpoint **SIOP SPARQL** e a **API CKAN da ANEEL** via GitHub Actions (`.github/workflows/atualizacao-diaria.yml`). Para executar localmente:
+
+```bash
+pip install -r requirements.txt
+python scripts/atualizar_dados.py
+```
+
+## Licença
+
+Distribuído sob a licença **MIT** — veja o arquivo [LICENSE](LICENSE) para detalhes. Copyright (c) 2026 Welles Matias de Abreu.

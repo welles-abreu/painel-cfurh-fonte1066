@@ -99,7 +99,8 @@ def lgpd_check():
     patterns = [r"\b\d{5}\.\d{6}/\d{4}-\d{2}\b", r"\bSEI\b", r"\bCRC\b", r"Nota T[eé]cnica", r"\bDespacho\b"]
     for fn in os.listdir(DATA_DIR):
         if fn.endswith((".csv", ".json")):
-            txt = open(os.path.join(DATA_DIR, fn), encoding="utf-8").read()
+            with open(os.path.join(DATA_DIR, fn), encoding="utf-8") as f:
+                txt = f.read()
             for pat in patterns:
                 if re.search(pat, txt, re.IGNORECASE):
                     raise RuntimeError(f"Violação de conformidade LGPD/LAI detectada em {fn}: {pat}")

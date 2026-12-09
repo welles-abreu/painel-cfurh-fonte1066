@@ -1,11 +1,17 @@
 // Navegação por Abas
 function switchTab(tabId) {
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.remove('active');
+    b.setAttribute('aria-selected', 'false');
+  });
   const panel = document.getElementById('tab-' + tabId);
   if (panel) panel.classList.add('active');
   const btn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
-  if (btn) btn.classList.add('active');
+  if (btn) {
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
+  }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -65,6 +71,13 @@ function setSimMode(mode) {
   note.innerHTML = `<p>${data.note}</p>`;
 }
 
+function showDataStatus(message) {
+  const banner = document.getElementById('dataStatusBanner');
+  if (!banner) return;
+  banner.innerHTML = `<p><strong>Aviso de carregamento:</strong> ${message}</p>`;
+  banner.style.display = 'block';
+}
+
 // Inicialização dos Gráficos Chart.js e Status de Atualização Diária
 document.addEventListener('DOMContentLoaded', async () => {
   setSimMode('pos');
@@ -79,16 +92,17 @@ document.addEventListener('DOMContentLoaded', async () => {
       fetch('data/dados_consolidados.json?v=' + Date.now()),
       fetch('data/ultima_atualizacao.json?v=' + Date.now())
     ]);
-    if (resData.ok) {
-      const json = await resData.json();
-      if (Array.isArray(json.serie_10_anos) && json.serie_10_anos.length === 10) {
-        cfurh10y = json.serie_10_anos.map((d, i) => {
-          if (i === 9 && d.cfurh_loa_brl) return +(d.cfurh_loa_brl / 1e9).toFixed(3);
-          return d.cfurh_aneel_brl ? +(d.cfurh_aneel_brl / 1e9).toFixed(3) : cfurh10y[i];
-        });
-        vsPloa = [...json.serie_10_anos.map(d => +(d.acao_20vs_ploa / 1000).toFixed(2)), 94.08];
-        vsEmp = [...json.serie_10_anos.map(d => +(d.acao_20vs_emp_134_1066 / 1000).toFixed(2)), null];
-      }
+    if (!resData.ok) {
+      throw new Error(`HTTP ${resData.status} ao carregar dados consolidados`);
+    }
+    const json = await resData.json();
+    if (Array.isArray(json.serie_10_anos) && json.serie_10_anos.length === 10) {
+      cfurh10y = json.serie_10_anos.map((d, i) => {
+        if (i === 9 && d.cfurh_loa_brl) return +(d.cfurh_loa_brl / 1e9).toFixed(3);
+        return d.cfurh_aneel_brl ? +(d.cfurh_aneel_brl / 1e9).toFixed(3) : cfurh10y[i];
+      });
+      vsPloa = [...json.serie_10_anos.map(d => +(d.acao_20vs_ploa / 1000).toFixed(2)), 94.08];
+      vsEmp = [...json.serie_10_anos.map(d => +(d.acao_20vs_emp_134_1066 / 1000).toFixed(2)), null];
     }
     if (resStatus.ok) {
       const st = await resStatus.json();
@@ -97,11 +111,18 @@ document.addEventListener('DOMContentLoaded', async () => {
         el.textContent = `🔄 Rotina diária automática (SIOP & ANEEL) • Última verificação: ${st.ultima_verificacao}`;
       }
     }
-  } catch (_) {
-    // Mantém fallback estático se aberto localmente sem servidor HTTP
+  } catch (err) {
+    const syncEl = document.getElementById('syncStatus');
+    if (syncEl) {
+      syncEl.textContent = '⚠️ Modo offline / contingência: exibindo série consolidada local.';
+    }
+    showDataStatus(`Não foi possível atualizar os datasets remotos (${err?.message || 'modo offline'}). Exibindo valores de contingência.`);
   }
 
-  if (typeof Chart === 'undefined') return;
+  if (typeof Chart === 'undefined') {
+    showDataStatus('A biblioteca de gráficos (Chart.js) não pôde ser carregada. As tabelas e indicadores continuam disponíveis.');
+    return;
+  }
 
   Chart.defaults.font.family = "'Inter', sans-serif";
   Chart.defaults.color = '#334155';
