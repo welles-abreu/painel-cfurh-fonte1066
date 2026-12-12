@@ -3,7 +3,7 @@
     "titulo": "Observatório da Fonte 1066 e CFURH (2017-2026)",
     "descricao": "Dados públicos consolidados e auditados diretamente das bases oficiais da ANEEL (cfurh-geracao.csv, atualizado em 05/12/2026), SIOP SPARQL e MPO/LOA.",
     "conformidade": "100% dados públicos (ANEEL, SIOP, MPO, Tesouro Nacional, Planalto). Sem dados pessoais (LGPD) e sem informações de processos internos.",
-    "ultima_atualizacao": "2026-12-10"
+    "ultima_atualizacao": "2026-12-11"
   },
   "fontes_oficiais": [
     {
