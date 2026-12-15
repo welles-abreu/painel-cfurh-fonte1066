@@ -86,6 +86,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   let cfurh10y = [1.513, 1.625, 1.801, 1.863, 1.633, 2.127, 2.237, 2.378, 2.601, 2.620];
   let vsPloa = [550.0, 1150.66, 1560.0, 3060.0, 2000.0, 2500.0, 2000.0, 432.15, 467.56, 300.0, 94.08];
   let vsEmp = [343.76, 370.30, 1153.59, 3005.96, 1530.0, 1113.88, 1771.0, 310.52, 467.56, 300.0, null];
+  let mmeResumo = [
+    { ano: 2023, ploa_total: 84316377, empenhado: 73165545, acao_00oe_ploa: 36918501, acao_2000_ploa: 42371499, acao_218t_ploa: 0, outras_ploa: 5026377 },
+    { ano: 2024, ploa_total: 98065433, empenhado: 65224855, acao_00oe_ploa: 0, acao_2000_ploa: 61500000, acao_218t_ploa: 29065306, outras_ploa: 7500127 },
+    { ano: 2025, ploa_total: 108856688, empenhado: 31479096, acao_00oe_ploa: 57618832, acao_2000_ploa: 34600001, acao_218t_ploa: 12500000, outras_ploa: 4137855 },
+    { ano: 2026, ploa_total: 83948635, empenhado: 0, acao_00oe_ploa: 83948635, acao_2000_ploa: 0, acao_218t_ploa: 0, outras_ploa: 0 }
+  ];
+  let mmeDetalhado = [];
 
   try {
     const [resData, resStatus] = await Promise.all([
@@ -103,6 +110,12 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
       vsPloa = [...json.serie_10_anos.map(d => +(d.acao_20vs_ploa / 1000).toFixed(2)), 94.08];
       vsEmp = [...json.serie_10_anos.map(d => +(d.acao_20vs_emp_134_1066 / 1000).toFixed(2)), null];
+    }
+    if (Array.isArray(json.fonte_1053_mme_uo_32101_resumo) && json.fonte_1053_mme_uo_32101_resumo.length > 0) {
+      mmeResumo = json.fonte_1053_mme_uo_32101_resumo;
+    }
+    if (Array.isArray(json.fonte_1053_mme_uo_32101_detalhado)) {
+      mmeDetalhado = json.fonte_1053_mme_uo_32101_detalhado;
     }
     if (resStatus.ok) {
       const st = await resStatus.json();
@@ -249,4 +262,112 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     }
   });
+
+  // Renderização da tabela discriminada do MME (Fonte 1053, UO 32101)
+  window._mmeDetalhado = mmeDetalhado;
+  renderMmeTable('all');
+
+  // Gráfico MME 1: Comparativo de Execução Efetiva MME (1053) vs PNRH (1066)
+  const elMmeComp = document.getElementById('chartMmeVs1066');
+  if (elMmeComp) {
+    new Chart(elMmeComp, {
+      type: 'bar',
+      data: {
+        labels: mmeResumo.map(d => String(d.ano)),
+        datasets: [
+          {
+            type: 'line',
+            label: 'PLOA Idêntico (1053 e 1066)',
+            data: mmeResumo.map(d => +(d.ploa_total / 1e6).toFixed(2)),
+            borderColor: '#0f172a',
+            borderDash: [6, 4],
+            borderWidth: 2,
+            tension: 0.2,
+            fill: false
+          },
+          {
+            label: 'Empenhado MME — Fonte 1053 (UO 32101)',
+            data: mmeResumo.map(d => +(d.empenhado / 1e6).toFixed(2)),
+            backgroundColor: '#7c3aed',
+            borderRadius: 6
+          },
+          {
+            label: 'Empenhado PNRH — Fonte 1066 (UO 53101)',
+            data: [2.87, 3.40, 1.16, 0.69],
+            backgroundColor: '#d97706',
+            borderRadius: 6
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: { beginAtZero: true, title: { display: true, text: 'R$ Milhões' } }
+        }
+      }
+    });
+  }
+
+  // Gráfico MME 2: Destinação Discriminada do MME na Fonte 1053 (PLOA 2023-2026)
+  const elMmeAcoes = document.getElementById('chartMmeAcoes');
+  if (elMmeAcoes) {
+    new Chart(elMmeAcoes, {
+      type: 'bar',
+      data: {
+        labels: mmeResumo.map(d => String(d.ano)),
+        datasets: [
+          { label: '00OE — Remuneração PPSA', data: mmeResumo.map(d => +(d.acao_00oe_ploa / 1e6).toFixed(2)), backgroundColor: '#7c3aed' },
+          { label: '2000 — Administração da Unidade', data: mmeResumo.map(d => +(d.acao_2000_ploa / 1e6).toFixed(2)), backgroundColor: '#0369a1' },
+          { label: '218T — Infraestrutura de TI', data: mmeResumo.map(d => +(d.acao_218t_ploa / 1e6).toFixed(2)), backgroundColor: '#0d9488' },
+          { label: 'Outras Finalísticas (4887/4892/4897/etc.)', data: mmeResumo.map(d => +(d.outras_ploa / 1e6).toFixed(2)), backgroundColor: '#f59e0b' }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: { stacked: true },
+          y: { stacked: true, beginAtZero: true, title: { display: true, text: 'R$ Milhões (PLOA)' } }
+        }
+      }
+    });
+  }
 });
+
+function fmtBRL(v) {
+  return Number(v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function renderMmeTable(yearFilter) {
+  const tbody = document.getElementById('mmeDetailBody');
+  if (!tbody) return;
+  const rows = (window._mmeDetalhado || []).filter(r => yearFilter === 'all' || String(r.ano) === String(yearFilter));
+  if (!rows.length) {
+    tbody.innerHTML = '<tr><td colspan="9">Dados discriminados disponíveis via servidor HTTP (data/dados_consolidados.json ou data/fonte1053_mme_siop_2023_2026.csv).</td></tr>';
+    return;
+  }
+  tbody.innerHTML = rows.map(r => {
+    const is0z00 = r.acao === '0Z00';
+    const is00oe = r.acao === '00OE';
+    const badge = is0z00 ? '<span class="badge badge-amber">0Z00</span>' : (is00oe ? '<span class="badge badge-purple">00OE</span>' : `<code>${r.acao}</code>`);
+    return `<tr>
+      <td><strong>${r.ano}</strong></td>
+      <td>${badge}</td>
+      <td>${r.descricao_acao}</td>
+      <td class="num">${fmtBRL(r.ploa_brl)}</td>
+      <td class="num">${fmtBRL(r.dotacao_inicial_brl)}</td>
+      <td class="num">${fmtBRL(r.dotacao_atual_brl)}</td>
+      <td class="num"><strong>${fmtBRL(r.empenhado_brl)}</strong></td>
+      <td class="num">${fmtBRL(r.liquidado_brl)}</td>
+      <td class="num">${fmtBRL(r.pago_brl)}</td>
+    </tr>`;
+  }).join('');
+}
+
+function filterMmeTable(year) {
+  document.querySelectorAll('.filter-btn[data-mme-year]').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-mme-year') === String(year));
+  });
+  renderMmeTable(year);
+}

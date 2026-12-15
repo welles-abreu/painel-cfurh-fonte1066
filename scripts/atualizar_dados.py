@@ -54,6 +54,63 @@ def fetch_siop_20vs():
     return by_year
 
 
+def fetch_siop_mme_1053():
+    """Consulta o endpoint SPARQL oficial do SIOP para a Fonte 1053 na UO 32101 (MME, 2023–2026)."""
+    sparql = """
+    PREFIX loa: <http://vocab.e.gov.br/2013/09/loa#>
+    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+    SELECT ?ano ?acao_cod ?acao_nome
+           (SUM(?ploa) AS ?sum_ploa)
+           (SUM(?dot_ini) AS ?sum_dot_ini)
+           (SUM(?lmc) AS ?sum_lmc)
+           (SUM(?emp) AS ?sum_emp)
+           (SUM(?liq) AS ?sum_liq)
+           (SUM(?pag) AS ?sum_pag)
+    WHERE {
+      ?item a loa:ItemDespesa ;
+            loa:temExercicio ?ex ;
+            loa:temFonteRecursos ?fte ;
+            loa:temUnidadeOrcamentaria ?uo ;
+            loa:temAcao ?acao .
+      ?ex loa:identificador ?ano .
+      ?fte loa:codigo "1053" .
+      ?uo loa:codigo "32101" .
+      ?acao loa:codigo ?acao_cod .
+      OPTIONAL { ?acao rdfs:label ?acao_nome }
+      OPTIONAL { ?item loa:valorProjetoLei ?ploa }
+      OPTIONAL { ?item loa:valorDotacaoInicial ?dot_ini }
+      OPTIONAL { ?item loa:valorLeiMaisCredito ?lmc }
+      OPTIONAL { ?item loa:valorEmpenhado ?emp }
+      OPTIONAL { ?item loa:valorLiquidado ?liq }
+      OPTIONAL { ?item loa:valorPago ?pag }
+      FILTER (?ano >= 2023 && ?ano <= 2026)
+    }
+    GROUP BY ?ano ?acao_cod ?acao_nome
+    ORDER BY ?ano ?acao_cod
+    """
+    url = SIOP_SPARQL_URL + "?query=" + urllib.parse.quote(sparql) + "&format=json"
+    req = urllib.request.Request(url, headers={"User-Agent": "ObservatorioFonte1066/1.0"})
+    with urllib.request.urlopen(req, timeout=45) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+
+    rows = []
+    for b in data.get("results", {}).get("bindings", []):
+        rows.append({
+            "ano": int(b["ano"]["value"]),
+            "uo": "32101",
+            "fonte": "1053",
+            "acao": b["acao_cod"]["value"],
+            "descricao_acao": b.get("acao_nome", {}).get("value", ""),
+            "ploa_brl": round(float(b.get("sum_ploa", {}).get("value", 0) or 0), 2),
+            "dotacao_inicial_brl": round(float(b.get("sum_dot_ini", {}).get("value", 0) or 0), 2),
+            "dotacao_atual_brl": round(float(b.get("sum_lmc", {}).get("value", 0) or 0), 2),
+            "empenhado_brl": round(float(b.get("sum_emp", {}).get("value", 0) or 0), 2),
+            "liquidado_brl": round(float(b.get("sum_liq", {}).get("value", 0) or 0), 2),
+            "pago_brl": round(float(b.get("sum_pag", {}).get("value", 0) or 0), 2),
+        })
+    return rows
+
+
 def fetch_aneel_cfurh():
     """Consulta a API CKAN da ANEEL e agrega cfurh-geracao.csv por AnoCompetencia (2017–2026)."""
     req = urllib.request.Request(ANEEL_PKG_URL, headers={"User-Agent": "ObservatorioFonte1066/1.0"})
@@ -117,9 +174,12 @@ def main():
         consolidado = json.load(f)
 
     siop_data = {}
+    siop_mme_rows = []
     try:
         siop_data = fetch_siop_20vs()
+        siop_mme_rows = fetch_siop_mme_1053()
         status["siop_ok"] = len(siop_data) > 0
+        status["siop_mme_ok"] = len(siop_mme_rows) > 0
     except Exception as exc:
         status["observacoes"].append(f"SIOP SPARQL indisponível nesta execução: {exc}")
 
@@ -141,7 +201,57 @@ def main():
             item["cfurh_aneel_brl"] = aneel_data[ano]["apurado"]
             item["tar_media"] = aneel_data[ano]["tar_media"]
 
-    if status["siop_ok"] or status["aneel_ok"]:
+    if siop_mme_rows:
+        consolidado["fonte_1053_mme_uo_32101_detalhado"] = siop_mme_rows
+        resumo_map = {}
+        for r in siop_mme_rows:
+            ano = r["ano"]
+            if ano not in resumo_map:
+                resumo_map[ano] = {
+                    "ano": ano, "ploa_total": 0.0, "dotacao_inicial": 0.0,
+                    "dotacao_atual": 0.0, "empenhado": 0.0, "liquidado": 0.0, "pago": 0.0,
+                    "reserva_0z00_ploa": 0.0, "reserva_0z00_dot_ini": 0.0,
+                    "acao_00oe_ploa": 0.0, "acao_2000_ploa": 0.0, "acao_218t_ploa": 0.0,
+                    "outras_ploa": 0.0, "qtd_acoes": 0
+                }
+            m = resumo_map[ano]
+            m["ploa_total"] += r["ploa_brl"]
+            m["dotacao_inicial"] += r["dotacao_inicial_brl"]
+            m["dotacao_atual"] += r["dotacao_atual_brl"]
+            m["empenhado"] += r["empenhado_brl"]
+            m["liquidado"] += r["liquidado_brl"]
+            m["pago"] += r["pago_brl"]
+            m["qtd_acoes"] += 1
+            if r["acao"] == "0Z00":
+                m["reserva_0z00_ploa"] += r["ploa_brl"]
+                m["reserva_0z00_dot_ini"] += r["dotacao_inicial_brl"]
+            elif r["acao"] == "00OE":
+                m["acao_00oe_ploa"] += r["ploa_brl"]
+            elif r["acao"] == "2000":
+                m["acao_2000_ploa"] += r["ploa_brl"]
+            elif r["acao"] == "218T":
+                m["acao_218t_ploa"] += r["ploa_brl"]
+            else:
+                m["outras_ploa"] += r["ploa_brl"]
+        resumo_list = []
+        for ano in sorted(resumo_map.keys()):
+            m = resumo_map[ano]
+            m["pct_0z00_ploa"] = round((m["reserva_0z00_ploa"] / m["ploa_total"] * 100), 2) if m["ploa_total"] > 0 else 0.0
+            m["taxa_empenho_sobre_atual_pct"] = round((m["empenhado"] / m["dotacao_atual"] * 100), 2) if m["dotacao_atual"] > 0 else 0.0
+            resumo_list.append(m)
+        consolidado["fonte_1053_mme_uo_32101_resumo"] = resumo_list
+
+        mme_csv_path = os.path.join(DATA_DIR, "fonte1053_mme_siop_2023_2026.csv")
+        df_mme = pd.DataFrame([{
+            "exercicio": r["ano"], "uo": r["uo"], "fonte": r["fonte"], "acao": r["acao"],
+            "descricao_acao": r["descricao_acao"], "ploa_brl": r["ploa_brl"],
+            "dotacao_inicial_brl": r["dotacao_inicial_brl"], "dotacao_atual_brl": r["dotacao_atual_brl"],
+            "empenhado_brl": r["empenhado_brl"], "liquidado_brl": r["liquidado_brl"],
+            "pago_brl": r["pago_brl"], "origem_dado": "SIOP SPARQL Publico"
+        } for r in siop_mme_rows])
+        df_mme.to_csv(mme_csv_path, index=False)
+
+    if status["siop_ok"] or status["aneel_ok"] or status.get("siop_mme_ok"):
         consolidado["metadata"]["ultima_atualizacao"] = datetime.now(BRT).strftime("%Y-%m-%d")
         with open(json_path, "w", encoding="utf-8") as f:
             json.dump(consolidado, f, ensure_ascii=False, indent=2)

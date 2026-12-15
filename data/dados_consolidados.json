@@ -1,213 +1,666 @@
 {
-  "metadata": {
-    "titulo": "Observatório da Fonte 1066 e CFURH (2017-2026)",
-    "descricao": "Dados públicos consolidados e auditados diretamente das bases oficiais da ANEEL (cfurh-geracao.csv, atualizado em 05/12/2026), SIOP SPARQL e MPO/LOA.",
-    "conformidade": "100% dados públicos (ANEEL, SIOP, MPO, Tesouro Nacional, Planalto). Sem dados pessoais (LGPD) e sem informações de processos internos.",
-    "ultima_atualizacao": "2026-12-15"
-  },
-  "fontes_oficiais": [
-    {
-      "nome": "SIOP - Painel do Orçamento Federal & SPARQL",
-      "url": "https://www1.siop.planejamento.gov.br"
-    },
-    {
-      "nome": "ANEEL - Compensação Financeira (CFURH)",
-      "url": "https://www.gov.br/aneel/pt-br/assuntos/geracao/compensacao-financeira"
-    },
-    {
-      "nome": "ANEEL - Dados Abertos (cfurh-geracao.csv)",
-      "url": "https://dadosabertos.aneel.gov.br/dataset/cfurh"
-    },
-    {
-      "nome": "Portal da Transparência (CGU)",
-      "url": "https://portaldatransparencia.gov.br/"
-    },
-    {
-      "nome": "Tesouro Transparente",
-      "url": "https://www.tesourotransparente.gov.br"
-    },
-    {
-      "nome": "SIGA Brasil (Senado Federal)",
-      "url": "https://www12.senado.leg.br/orcamento/sigabrasil"
-    },
-    {
-      "nome": "ANA - Agência Nacional de Águas e Saneamento Básico",
-      "url": "https://www.gov.br/ana"
-    }
-  ],
-  "serie_10_anos": [
-    {
-      "ano": 2017,
-      "cfurh_aneel_brl": 1513438297.28,
-      "cfurh_loa_brl": null,
-      "tar_media": 72.2,
-      "acao_20vs_ploa": 550000.0,
-      "acao_20vs_emp_total": 531257.0,
-      "acao_20vs_emp_134_1066": 343757.0
-    },
-    {
-      "ano": 2018,
-      "cfurh_aneel_brl": 1624551664.94,
-      "cfurh_loa_brl": null,
-      "tar_media": 74.03,
-      "acao_20vs_ploa": 1150659.0,
-      "acao_20vs_emp_total": 370297.0,
-      "acao_20vs_emp_134_1066": 370297.0
-    },
-    {
-      "ano": 2019,
-      "cfurh_aneel_brl": 1800794655.73,
-      "cfurh_loa_brl": null,
-      "tar_media": 77.38,
-      "acao_20vs_ploa": 1560000.0,
-      "acao_20vs_emp_total": 1519830.0,
-      "acao_20vs_emp_134_1066": 1153588.0
-    },
-    {
-      "ano": 2020,
-      "cfurh_aneel_brl": 1862576517.29,
-      "cfurh_loa_brl": null,
-      "tar_media": 79.62,
-      "acao_20vs_ploa": 3060000.0,
-      "acao_20vs_emp_total": 4178852.0,
-      "acao_20vs_emp_134_1066": 3005957.0
-    },
-    {
-      "ano": 2021,
-      "cfurh_aneel_brl": 1632875323.11,
-      "cfurh_loa_brl": null,
-      "tar_media": 76.0,
-      "acao_20vs_ploa": 2000000.0,
-      "acao_20vs_emp_total": 1780000.0,
-      "acao_20vs_emp_134_1066": 1530000.0
-    },
-    {
-      "ano": 2022,
-      "cfurh_aneel_brl": 2127288564.19,
-      "cfurh_loa_brl": null,
-      "tar_media": 83.78,
-      "acao_20vs_ploa": 2500000.0,
-      "acao_20vs_emp_total": 1113879.0,
-      "acao_20vs_emp_134_1066": 1113879.0
-    },
-    {
-      "ano": 2023,
-      "cfurh_aneel_brl": 2236626198.2,
-      "cfurh_loa_brl": 1998959323.0,
-      "tar_media": 89.79,
-      "acao_20vs_ploa": 2000000.0,
-      "acao_20vs_emp_total": 2171000.0,
-      "acao_20vs_emp_134_1066": 1771000.0
-    },
-    {
-      "ano": 2024,
-      "cfurh_aneel_brl": 2378403219.23,
-      "cfurh_loa_brl": 2277529791.0,
-      "tar_media": 94.45,
-      "acao_20vs_ploa": 432151.0,
-      "acao_20vs_emp_total": 310515.0,
-      "acao_20vs_emp_134_1066": 310515.0
-    },
-    {
-      "ano": 2025,
-      "cfurh_aneel_brl": 2601481918.16,
-      "cfurh_loa_brl": 2424133825.0,
-      "tar_media": 110.54,
-      "acao_20vs_ploa": 467560.0,
-      "acao_20vs_emp_total": 467560.0,
-      "acao_20vs_emp_134_1066": 467560.0
-    },
-    {
-      "ano": 2026,
-      "cfurh_aneel_brl": 2121803655.46,
-      "cfurh_loa_brl": 2620289715.0,
-      "tar_media": 116.26,
-      "acao_20vs_ploa": 300000.0,
-      "acao_20vs_emp_total": 300000.0,
-      "acao_20vs_emp_134_1066": 300000.0,
-      "nota_2026": "ANEEL apurado parcial Jan-Set/2026; LOA/MPO estimativa anual"
-    }
-  ],
-  "fonte_1066_uo_53101": [
-    {
-      "ano": 2023,
-      "estagio": "PLOA",
-      "reserva_0z00": 72316377,
-      "acao_20vr": 10000000,
-      "acao_20vs": 2000000,
-      "acao_21hx": 0,
-      "total": 84316377,
-      "pct_0z00": 85.77
-    },
-    {
-      "ano": 2023,
-      "estagio": "Atual",
-      "reserva_0z00": 72316377,
-      "acao_20vr": 1098655,
-      "acao_20vs": 1771000,
-      "acao_21hx": 0,
-      "total": 75186032,
-      "pct_0z00": 96.18
-    },
-    {
-      "ano": 2024,
-      "estagio": "PLOA",
-      "reserva_0z00": 93311789,
-      "acao_20vr": 4321493,
-      "acao_20vs": 432151,
-      "acao_21hx": 0,
-      "total": 98065433,
-      "pct_0z00": 95.15
-    },
-    {
-      "ano": 2024,
-      "estagio": "Atual",
-      "reserva_0z00": 93604657,
-      "acao_20vr": 3094949,
-      "acao_20vs": 323486,
-      "acao_21hx": 0,
-      "total": 97023092,
-      "pct_0z00": 96.48
-    },
-    {
-      "ano": 2025,
-      "estagio": "PLOA",
-      "reserva_0z00": 107592318,
-      "acao_20vr": 696810,
-      "acao_20vs": 467560,
-      "acao_21hx": 100000,
-      "total": 108856688,
-      "pct_0z00": 98.84
-    },
-    {
-      "ano": 2025,
-      "estagio": "Atual",
-      "reserva_0z00": 74935311,
-      "acao_20vr": 696810,
-      "acao_20vs": 467560,
-      "acao_21hx": 0,
-      "total": 76099681,
-      "pct_0z00": 98.47
-    },
-    {
-      "ano": 2026,
-      "estagio": "LOA",
-      "reserva_0z00": 83256171,
-      "acao_20vr": 392464,
-      "acao_20vs": 300000,
-      "acao_21hx": 0,
-      "total": 83948635,
-      "pct_0z00": 99.18
-    },
-    {
-      "ano": 2027,
-      "estagio": "PLOA",
-      "reserva_0z00": 86765494,
-      "acao_20vr": 120167,
-      "acao_20vs": 94075,
-      "acao_21hx": 0,
-      "total": 86979736,
-      "pct_0z00": 99.75
-    }
-  ]
+    "metadata":  {
+                     "titulo":  "Observatório da Fonte 1066, MME (Fonte 1053) e CFURH (2017-2026)",
+                     "descricao":  "Dados públicos consolidados e auditados diretamente das bases oficiais da ANEEL (cfurh-geracao.csv, atualizado em 05/12/2026), SIOP SPARQL e MPO/LOA.",
+                     "conformidade":  "100% dados públicos (ANEEL, SIOP, MPO, Tesouro Nacional, Planalto). Sem dados pessoais (LGPD) e sem informações de processos internos.",
+                     "ultima_atualizacao":  "2026-12-15"
+                 },
+    "fontes_oficiais":  [
+                            {
+                                "nome":  "SIOP - Painel do Orçamento Federal \u0026 SPARQL",
+                                "url":  "https://www1.siop.planejamento.gov.br"
+                            },
+                            {
+                                "nome":  "ANEEL - Compensação Financeira (CFURH)",
+                                "url":  "https://www.gov.br/aneel/pt-br/assuntos/geracao/compensacao-financeira"
+                            },
+                            {
+                                "nome":  "ANEEL - Dados Abertos (cfurh-geracao.csv)",
+                                "url":  "https://dadosabertos.aneel.gov.br/dataset/cfurh"
+                            },
+                            {
+                                "nome":  "Portal da Transparência (CGU)",
+                                "url":  "https://portaldatransparencia.gov.br/"
+                            },
+                            {
+                                "nome":  "Tesouro Transparente",
+                                "url":  "https://www.tesourotransparente.gov.br"
+                            },
+                            {
+                                "nome":  "SIGA Brasil (Senado Federal)",
+                                "url":  "https://www12.senado.leg.br/orcamento/sigabrasil"
+                            },
+                            {
+                                "nome":  "ANA - Agência Nacional de Águas e Saneamento Básico",
+                                "url":  "https://www.gov.br/ana"
+                            }
+                        ],
+    "serie_10_anos":  [
+                          {
+                              "ano":  2017,
+                              "cfurh_aneel_brl":  1513438297.28,
+                              "cfurh_loa_brl":  null,
+                              "tar_media":  72.2,
+                              "acao_20vs_ploa":  550000.0,
+                              "acao_20vs_emp_total":  531257.0,
+                              "acao_20vs_emp_134_1066":  343757.0
+                          },
+                          {
+                              "ano":  2018,
+                              "cfurh_aneel_brl":  1624551664.94,
+                              "cfurh_loa_brl":  null,
+                              "tar_media":  74.03,
+                              "acao_20vs_ploa":  1150659.0,
+                              "acao_20vs_emp_total":  370297.0,
+                              "acao_20vs_emp_134_1066":  370297.0
+                          },
+                          {
+                              "ano":  2019,
+                              "cfurh_aneel_brl":  1800794655.73,
+                              "cfurh_loa_brl":  null,
+                              "tar_media":  77.38,
+                              "acao_20vs_ploa":  1560000.0,
+                              "acao_20vs_emp_total":  1519830.0,
+                              "acao_20vs_emp_134_1066":  1153588.0
+                          },
+                          {
+                              "ano":  2020,
+                              "cfurh_aneel_brl":  1862576517.29,
+                              "cfurh_loa_brl":  null,
+                              "tar_media":  79.62,
+                              "acao_20vs_ploa":  3060000.0,
+                              "acao_20vs_emp_total":  4178852.0,
+                              "acao_20vs_emp_134_1066":  3005957.0
+                          },
+                          {
+                              "ano":  2021,
+                              "cfurh_aneel_brl":  1632875323.11,
+                              "cfurh_loa_brl":  null,
+                              "tar_media":  76.0,
+                              "acao_20vs_ploa":  2000000.0,
+                              "acao_20vs_emp_total":  1780000.0,
+                              "acao_20vs_emp_134_1066":  1530000.0
+                          },
+                          {
+                              "ano":  2022,
+                              "cfurh_aneel_brl":  2127288564.19,
+                              "cfurh_loa_brl":  null,
+                              "tar_media":  83.78,
+                              "acao_20vs_ploa":  2500000.0,
+                              "acao_20vs_emp_total":  1113879.0,
+                              "acao_20vs_emp_134_1066":  1113879.0
+                          },
+                          {
+                              "ano":  2023,
+                              "cfurh_aneel_brl":  2236626198.2,
+                              "cfurh_loa_brl":  1998959323.0,
+                              "tar_media":  89.79,
+                              "acao_20vs_ploa":  2000000.0,
+                              "acao_20vs_emp_total":  2171000.0,
+                              "acao_20vs_emp_134_1066":  1771000.0
+                          },
+                          {
+                              "ano":  2024,
+                              "cfurh_aneel_brl":  2378403219.23,
+                              "cfurh_loa_brl":  2277529791.0,
+                              "tar_media":  94.45,
+                              "acao_20vs_ploa":  432151.0,
+                              "acao_20vs_emp_total":  310515.0,
+                              "acao_20vs_emp_134_1066":  310515.0
+                          },
+                          {
+                              "ano":  2025,
+                              "cfurh_aneel_brl":  2601481918.16,
+                              "cfurh_loa_brl":  2424133825.0,
+                              "tar_media":  110.54,
+                              "acao_20vs_ploa":  467560.0,
+                              "acao_20vs_emp_total":  467560.0,
+                              "acao_20vs_emp_134_1066":  467560.0
+                          },
+                          {
+                              "ano":  2026,
+                              "cfurh_aneel_brl":  2121803655.46,
+                              "cfurh_loa_brl":  2620289715.0,
+                              "tar_media":  116.26,
+                              "acao_20vs_ploa":  300000.0,
+                              "acao_20vs_emp_total":  300000.0,
+                              "acao_20vs_emp_134_1066":  300000.0,
+                              "nota_2026":  "ANEEL apurado parcial Jan-Set/2026; LOA/MPO estimativa anual"
+                          }
+                      ],
+    "fonte_1066_uo_53101":  [
+                                {
+                                    "ano":  2023,
+                                    "estagio":  "PLOA",
+                                    "reserva_0z00":  72316377,
+                                    "acao_20vr":  10000000,
+                                    "acao_20vs":  2000000,
+                                    "acao_21hx":  0,
+                                    "total":  84316377,
+                                    "pct_0z00":  85.77
+                                },
+                                {
+                                    "ano":  2023,
+                                    "estagio":  "Atual",
+                                    "reserva_0z00":  72316377,
+                                    "acao_20vr":  1098655,
+                                    "acao_20vs":  1771000,
+                                    "acao_21hx":  0,
+                                    "total":  75186032,
+                                    "pct_0z00":  96.18
+                                },
+                                {
+                                    "ano":  2024,
+                                    "estagio":  "PLOA",
+                                    "reserva_0z00":  93311789,
+                                    "acao_20vr":  4321493,
+                                    "acao_20vs":  432151,
+                                    "acao_21hx":  0,
+                                    "total":  98065433,
+                                    "pct_0z00":  95.15
+                                },
+                                {
+                                    "ano":  2024,
+                                    "estagio":  "Atual",
+                                    "reserva_0z00":  93604657,
+                                    "acao_20vr":  3094949,
+                                    "acao_20vs":  323486,
+                                    "acao_21hx":  0,
+                                    "total":  97023092,
+                                    "pct_0z00":  96.48
+                                },
+                                {
+                                    "ano":  2025,
+                                    "estagio":  "PLOA",
+                                    "reserva_0z00":  107592318,
+                                    "acao_20vr":  696810,
+                                    "acao_20vs":  467560,
+                                    "acao_21hx":  100000,
+                                    "total":  108856688,
+                                    "pct_0z00":  98.84
+                                },
+                                {
+                                    "ano":  2025,
+                                    "estagio":  "Atual",
+                                    "reserva_0z00":  74935311,
+                                    "acao_20vr":  696810,
+                                    "acao_20vs":  467560,
+                                    "acao_21hx":  0,
+                                    "total":  76099681,
+                                    "pct_0z00":  98.47
+                                },
+                                {
+                                    "ano":  2026,
+                                    "estagio":  "LOA",
+                                    "reserva_0z00":  83256171,
+                                    "acao_20vr":  392464,
+                                    "acao_20vs":  300000,
+                                    "acao_21hx":  0,
+                                    "total":  83948635,
+                                    "pct_0z00":  99.18
+                                },
+                                {
+                                    "ano":  2027,
+                                    "estagio":  "PLOA",
+                                    "reserva_0z00":  86765494,
+                                    "acao_20vr":  120167,
+                                    "acao_20vs":  94075,
+                                    "acao_21hx":  0,
+                                    "total":  86979736,
+                                    "pct_0z00":  99.75
+                                }
+                            ],
+    "fonte_1053_mme_uo_32101_resumo":  [
+                                           {
+                                               "ano":  2023,
+                                               "ploa_total":  84316377,
+                                               "dotacao_inicial":  84316377,
+                                               "dotacao_atual":  73424045,
+                                               "empenhado":  73165545,
+                                               "liquidado":  57230027,
+                                               "pago":  56963077,
+                                               "reserva_0z00_ploa":  0,
+                                               "reserva_0z00_dot_ini":  0,
+                                               "pct_0z00_ploa":  0,
+                                               "acao_00oe_ploa":  36918501,
+                                               "acao_2000_ploa":  42371499,
+                                               "acao_218t_ploa":  0,
+                                               "outras_ploa":  5026377,
+                                               "qtd_acoes":  9,
+                                               "taxa_empenho_sobre_atual_pct":  99.65
+                                           },
+                                           {
+                                               "ano":  2024,
+                                               "ploa_total":  98065433,
+                                               "dotacao_inicial":  98065433,
+                                               "dotacao_atual":  67002812,
+                                               "empenhado":  65224855,
+                                               "liquidado":  44439514,
+                                               "pago":  43708309,
+                                               "reserva_0z00_ploa":  0,
+                                               "reserva_0z00_dot_ini":  444872,
+                                               "pct_0z00_ploa":  0,
+                                               "acao_00oe_ploa":  0,
+                                               "acao_2000_ploa":  61500000,
+                                               "acao_218t_ploa":  29065306,
+                                               "outras_ploa":  7500127,
+                                               "qtd_acoes":  10,
+                                               "taxa_empenho_sobre_atual_pct":  97.35
+                                           },
+                                           {
+                                               "ano":  2025,
+                                               "ploa_total":  108856688,
+                                               "dotacao_inicial":  76199681,
+                                               "dotacao_atual":  31560956,
+                                               "empenhado":  31479096,
+                                               "liquidado":  21078387,
+                                               "pago":  20949035,
+                                               "reserva_0z00_ploa":  0,
+                                               "reserva_0z00_dot_ini":  0,
+                                               "pct_0z00_ploa":  0,
+                                               "acao_00oe_ploa":  57618832,
+                                               "acao_2000_ploa":  34600001,
+                                               "acao_218t_ploa":  12500000,
+                                               "outras_ploa":  4137855,
+                                               "qtd_acoes":  9,
+                                               "taxa_empenho_sobre_atual_pct":  99.74
+                                           },
+                                           {
+                                               "ano":  2026,
+                                               "ploa_total":  83948635,
+                                               "dotacao_inicial":  83948635,
+                                               "dotacao_atual":  29001477,
+                                               "empenhado":  0,
+                                               "liquidado":  0,
+                                               "pago":  0,
+                                               "reserva_0z00_ploa":  0,
+                                               "reserva_0z00_dot_ini":  0,
+                                               "pct_0z00_ploa":  0,
+                                               "acao_00oe_ploa":  83948635,
+                                               "acao_2000_ploa":  0,
+                                               "acao_218t_ploa":  0,
+                                               "outras_ploa":  0,
+                                               "qtd_acoes":  1,
+                                               "taxa_empenho_sobre_atual_pct":  0
+                                           }
+                                       ],
+    "fonte_1053_mme_uo_32101_detalhado":  [
+                                              {
+                                                  "ano":  2023,
+                                                  "uo":  "32101",
+                                                  "fonte":  "1053",
+                                                  "acao":  "00OE",
+                                                  "descricao_acao":  "Remuneração da Empresa Pré-Sal Petróleo S.A. pela Gestão de Contratos",
+                                                  "ploa_brl":  36918501,
+                                                  "dotacao_inicial_brl":  36918501,
+                                                  "dotacao_atual_brl":  36918501,
+                                                  "empenhado_brl":  36918501,
+                                                  "liquidado_brl":  28520088,
+                                                  "pago_brl":  28520088
+                                              },
+                                              {
+                                                  "ano":  2023,
+                                                  "uo":  "32101",
+                                                  "fonte":  "1053",
+                                                  "acao":  "00PN",
+                                                  "descricao_acao":  "Participação do Brasil, como País não Membro, em Atividades de Cooperação Econômica junto à Organização para Cooperação e Desenvolvimento Econômico - OCDE e seus órgãos vinculados",
+                                                  "ploa_brl":  40066,
+                                                  "dotacao_inicial_brl":  40066,
+                                                  "dotacao_atual_brl":  34455,
+                                                  "empenhado_brl":  34455,
+                                                  "liquidado_brl":  34455,
+                                                  "pago_brl":  34455
+                                              },
+                                              {
+                                                  "ano":  2023,
+                                                  "uo":  "32101",
+                                                  "fonte":  "1053",
+                                                  "acao":  "2000",
+                                                  "descricao_acao":  "Administração da Unidade",
+                                                  "ploa_brl":  42371499,
+                                                  "dotacao_inicial_brl":  42371499,
+                                                  "dotacao_atual_brl":  33933581,
+                                                  "empenhado_brl":  33848078,
+                                                  "liquidado_brl":  26851549,
+                                                  "pago_brl":  26654272
+                                              },
+                                              {
+                                                  "ano":  2023,
+                                                  "uo":  "32101",
+                                                  "fonte":  "1053",
+                                                  "acao":  "216H",
+                                                  "descricao_acao":  "Ajuda de Custo para Moradia ou Auxílio-Moradia a Agentes Públicos",
+                                                  "ploa_brl":  1100000,
+                                                  "dotacao_inicial_brl":  1100000,
+                                                  "dotacao_atual_brl":  561849,
+                                                  "empenhado_brl":  516856,
+                                                  "liquidado_brl":  516856,
+                                                  "pago_brl":  459552
+                                              },
+                                              {
+                                                  "ano":  2023,
+                                                  "uo":  "32101",
+                                                  "fonte":  "1053",
+                                                  "acao":  "21BA",
+                                                  "descricao_acao":  "Coordenação das Ações de Gestão e Monitoramento do Setor Elétrico",
+                                                  "ploa_brl":  136311,
+                                                  "dotacao_inicial_brl":  136311,
+                                                  "dotacao_atual_brl":  63981,
+                                                  "empenhado_brl":  63981,
+                                                  "liquidado_brl":  47411,
+                                                  "pago_brl":  47411
+                                              },
+                                              {
+                                                  "ano":  2023,
+                                                  "uo":  "32101",
+                                                  "fonte":  "1053",
+                                                  "acao":  "4572",
+                                                  "descricao_acao":  "Capacitação de Servidores Públicos Federais em Processo de Qualificação e Requalificação",
+                                                  "ploa_brl":  600000,
+                                                  "dotacao_inicial_brl":  600000,
+                                                  "dotacao_atual_brl":  248527,
+                                                  "empenhado_brl":  239944,
+                                                  "liquidado_brl":  239944,
+                                                  "pago_brl":  239944
+                                              },
+                                              {
+                                                  "ano":  2023,
+                                                  "uo":  "32101",
+                                                  "fonte":  "1053",
+                                                  "acao":  "4887",
+                                                  "descricao_acao":  "Gestão das Políticas de Geologia, Mineração e Transformação Mineral",
+                                                  "ploa_brl":  2300000,
+                                                  "dotacao_inicial_brl":  2300000,
+                                                  "dotacao_atual_brl":  687543,
+                                                  "empenhado_brl":  664518,
+                                                  "liquidado_brl":  196169,
+                                                  "pago_brl":  183800
+                                              },
+                                              {
+                                                  "ano":  2023,
+                                                  "uo":  "32101",
+                                                  "fonte":  "1053",
+                                                  "acao":  "4892",
+                                                  "descricao_acao":  "Planejamento dos Setores de Petróleo, Derivados, Gás Natural e Biocombustíveis",
+                                                  "ploa_brl":  450000,
+                                                  "dotacao_inicial_brl":  450000,
+                                                  "dotacao_atual_brl":  455608,
+                                                  "empenhado_brl":  450835,
+                                                  "liquidado_brl":  419652,
+                                                  "pago_brl":  419652
+                                              },
+                                              {
+                                                  "ano":  2023,
+                                                  "uo":  "32101",
+                                                  "fonte":  "1053",
+                                                  "acao":  "4897",
+                                                  "descricao_acao":  "Planejamento do Setor Energético",
+                                                  "ploa_brl":  400000,
+                                                  "dotacao_inicial_brl":  400000,
+                                                  "dotacao_atual_brl":  520000,
+                                                  "empenhado_brl":  428377,
+                                                  "liquidado_brl":  403903,
+                                                  "pago_brl":  403903
+                                              },
+                                              {
+                                                  "ano":  2024,
+                                                  "uo":  "32101",
+                                                  "fonte":  "1053",
+                                                  "acao":  "00OE",
+                                                  "descricao_acao":  "Remuneração da Empresa Pré-Sal Petróleo S.A. pela Gestão de Contratos",
+                                                  "ploa_brl":  0,
+                                                  "dotacao_inicial_brl":  0,
+                                                  "dotacao_atual_brl":  5000000,
+                                                  "empenhado_brl":  5000000,
+                                                  "liquidado_brl":  5000000,
+                                                  "pago_brl":  5000000
+                                              },
+                                              {
+                                                  "ano":  2024,
+                                                  "uo":  "32101",
+                                                  "fonte":  "1053",
+                                                  "acao":  "00PN",
+                                                  "descricao_acao":  "Participação do Brasil, como País não Membro, em Atividades de Cooperação Econômica junto à Organização para Cooperação e Desenvolvimento Econômico - OCDE e seus órgãos vinculados",
+                                                  "ploa_brl":  40127,
+                                                  "dotacao_inicial_brl":  40127,
+                                                  "dotacao_atual_brl":  35102,
+                                                  "empenhado_brl":  34565,
+                                                  "liquidado_brl":  34565,
+                                                  "pago_brl":  34565
+                                              },
+                                              {
+                                                  "ano":  2024,
+                                                  "uo":  "32101",
+                                                  "fonte":  "1053",
+                                                  "acao":  "0Z00",
+                                                  "descricao_acao":  "Reserva de Contingência - Financeira",
+                                                  "ploa_brl":  0,
+                                                  "dotacao_inicial_brl":  444872,
+                                                  "dotacao_atual_brl":  444872,
+                                                  "empenhado_brl":  0,
+                                                  "liquidado_brl":  0,
+                                                  "pago_brl":  0
+                                              },
+                                              {
+                                                  "ano":  2024,
+                                                  "uo":  "32101",
+                                                  "fonte":  "1053",
+                                                  "acao":  "2000",
+                                                  "descricao_acao":  "Administração da Unidade",
+                                                  "ploa_brl":  61500000,
+                                                  "dotacao_inicial_brl":  61500000,
+                                                  "dotacao_atual_brl":  43734554,
+                                                  "empenhado_brl":  42956351,
+                                                  "liquidado_brl":  30723989,
+                                                  "pago_brl":  30187208
+                                              },
+                                              {
+                                                  "ano":  2024,
+                                                  "uo":  "32101",
+                                                  "fonte":  "1053",
+                                                  "acao":  "216H",
+                                                  "descricao_acao":  "Ajuda de Custo para Moradia ou Auxílio-Moradia a Agentes Públicos",
+                                                  "ploa_brl":  1100000,
+                                                  "dotacao_inicial_brl":  1012719,
+                                                  "dotacao_atual_brl":  710064,
+                                                  "empenhado_brl":  634048,
+                                                  "liquidado_brl":  634048,
+                                                  "pago_brl":  581586
+                                              },
+                                              {
+                                                  "ano":  2024,
+                                                  "uo":  "32101",
+                                                  "fonte":  "1053",
+                                                  "acao":  "218T",
+                                                  "descricao_acao":  "Manutenção e Operação da Infraestrutura de Tecnologia da Informação",
+                                                  "ploa_brl":  29065306,
+                                                  "dotacao_inicial_brl":  29065306,
+                                                  "dotacao_atual_brl":  14202760,
+                                                  "empenhado_brl":  13846763,
+                                                  "liquidado_brl":  5513057,
+                                                  "pago_brl":  5376090
+                                              },
+                                              {
+                                                  "ano":  2024,
+                                                  "uo":  "32101",
+                                                  "fonte":  "1053",
+                                                  "acao":  "4572",
+                                                  "descricao_acao":  "Capacitação de Servidores Públicos Federais em Processo de Qualificação e Requalificação",
+                                                  "ploa_brl":  800000,
+                                                  "dotacao_inicial_brl":  800000,
+                                                  "dotacao_atual_brl":  450000,
+                                                  "empenhado_brl":  385305,
+                                                  "liquidado_brl":  385305,
+                                                  "pago_brl":  384270
+                                              },
+                                              {
+                                                  "ano":  2024,
+                                                  "uo":  "32101",
+                                                  "fonte":  "1053",
+                                                  "acao":  "4887",
+                                                  "descricao_acao":  "Gestão das Políticas de Geologia, Mineração e Transformação Mineral",
+                                                  "ploa_brl":  2400000,
+                                                  "dotacao_inicial_brl":  2245644,
+                                                  "dotacao_atual_brl":  1346514,
+                                                  "empenhado_brl":  1294160,
+                                                  "liquidado_brl":  1139248,
+                                                  "pago_brl":  1138571
+                                              },
+                                              {
+                                                  "ano":  2024,
+                                                  "uo":  "32101",
+                                                  "fonte":  "1053",
+                                                  "acao":  "4892",
+                                                  "descricao_acao":  "Planejamento dos Setores de Petróleo, Derivados, Gás Natural e Biocombustíveis",
+                                                  "ploa_brl":  560000,
+                                                  "dotacao_inicial_brl":  523984,
+                                                  "dotacao_atual_brl":  548946,
+                                                  "empenhado_brl":  544970,
+                                                  "liquidado_brl":  544970,
+                                                  "pago_brl":  543030
+                                              },
+                                              {
+                                                  "ano":  2024,
+                                                  "uo":  "32101",
+                                                  "fonte":  "1053",
+                                                  "acao":  "4897",
+                                                  "descricao_acao":  "Planejamento do Setor Energético",
+                                                  "ploa_brl":  2600000,
+                                                  "dotacao_inicial_brl":  2432781,
+                                                  "dotacao_atual_brl":  530000,
+                                                  "empenhado_brl":  528693,
+                                                  "liquidado_brl":  464332,
+                                                  "pago_brl":  462989
+                                              },
+                                              {
+                                                  "ano":  2025,
+                                                  "uo":  "32101",
+                                                  "fonte":  "1053",
+                                                  "acao":  "00OE",
+                                                  "descricao_acao":  "Remuneração da Empresa Pré-Sal Petróleo S.A. pela Gestão de Contratos",
+                                                  "ploa_brl":  57618832,
+                                                  "dotacao_inicial_brl":  57618832,
+                                                  "dotacao_atual_brl":  20157580,
+                                                  "empenhado_brl":  20157580,
+                                                  "liquidado_brl":  10900000,
+                                                  "pago_brl":  10900000
+                                              },
+                                              {
+                                                  "ano":  2025,
+                                                  "uo":  "32101",
+                                                  "fonte":  "1053",
+                                                  "acao":  "00PN",
+                                                  "descricao_acao":  "Participação do Brasil, como País não Membro, em Atividades de Cooperação Econômica junto à Organização para Cooperação e Desenvolvimento Econômico - OCDE e seus Órgãos Vinculados",
+                                                  "ploa_brl":  45000,
+                                                  "dotacao_inicial_brl":  45000,
+                                                  "dotacao_atual_brl":  36247,
+                                                  "empenhado_brl":  36247,
+                                                  "liquidado_brl":  36247,
+                                                  "pago_brl":  36247
+                                              },
+                                              {
+                                                  "ano":  2025,
+                                                  "uo":  "32101",
+                                                  "fonte":  "1053",
+                                                  "acao":  "2000",
+                                                  "descricao_acao":  "Administração da Unidade",
+                                                  "ploa_brl":  34600001,
+                                                  "dotacao_inicial_brl":  1942994,
+                                                  "dotacao_atual_brl":  6906437,
+                                                  "empenhado_brl":  6906190,
+                                                  "liquidado_brl":  6808969,
+                                                  "pago_brl":  6808969
+                                              },
+                                              {
+                                                  "ano":  2025,
+                                                  "uo":  "32101",
+                                                  "fonte":  "1053",
+                                                  "acao":  "216H",
+                                                  "descricao_acao":  "Ajuda de Custo para Moradia ou Auxílio-Moradia a Agentes Públicos",
+                                                  "ploa_brl":  800000,
+                                                  "dotacao_inicial_brl":  800000,
+                                                  "dotacao_atual_brl":  628000,
+                                                  "empenhado_brl":  597161,
+                                                  "liquidado_brl":  597161,
+                                                  "pago_brl":  556024
+                                              },
+                                              {
+                                                  "ano":  2025,
+                                                  "uo":  "32101",
+                                                  "fonte":  "1053",
+                                                  "acao":  "218T",
+                                                  "descricao_acao":  "Manutenção e Operação da Infraestrutura de Tecnologia da Informação",
+                                                  "ploa_brl":  12500000,
+                                                  "dotacao_inicial_brl":  12500000,
+                                                  "dotacao_atual_brl":  2157817,
+                                                  "empenhado_brl":  2157816,
+                                                  "liquidado_brl":  1204242,
+                                                  "pago_brl":  1142901
+                                              },
+                                              {
+                                                  "ano":  2025,
+                                                  "uo":  "32101",
+                                                  "fonte":  "1053",
+                                                  "acao":  "4572",
+                                                  "descricao_acao":  "Capacitação de Servidores Públicos Federais em Processo de Qualificação e Requalificação",
+                                                  "ploa_brl":  600000,
+                                                  "dotacao_inicial_brl":  600000,
+                                                  "dotacao_atual_brl":  386047,
+                                                  "empenhado_brl":  381404,
+                                                  "liquidado_brl":  372904,
+                                                  "pago_brl":  347724
+                                              },
+                                              {
+                                                  "ano":  2025,
+                                                  "uo":  "32101",
+                                                  "fonte":  "1053",
+                                                  "acao":  "4887",
+                                                  "descricao_acao":  "Gestão das Políticas de Geologia, Mineração e Transformação Mineral",
+                                                  "ploa_brl":  950000,
+                                                  "dotacao_inicial_brl":  950000,
+                                                  "dotacao_atual_brl":  430000,
+                                                  "empenhado_brl":  389930,
+                                                  "liquidado_brl":  355806,
+                                                  "pago_brl":  355765
+                                              },
+                                              {
+                                                  "ano":  2025,
+                                                  "uo":  "32101",
+                                                  "fonte":  "1053",
+                                                  "acao":  "4892",
+                                                  "descricao_acao":  "Planejamento dos Setores de Petróleo, Derivados, Gás Natural e Biocombustíveis",
+                                                  "ploa_brl":  1192855,
+                                                  "dotacao_inicial_brl":  1192855,
+                                                  "dotacao_atual_brl":  792855,
+                                                  "empenhado_brl":  792855,
+                                                  "liquidado_brl":  770818,
+                                                  "pago_brl":  769165
+                                              },
+                                              {
+                                                  "ano":  2025,
+                                                  "uo":  "32101",
+                                                  "fonte":  "1053",
+                                                  "acao":  "4897",
+                                                  "descricao_acao":  "Transição Energética e Planejamento",
+                                                  "ploa_brl":  550000,
+                                                  "dotacao_inicial_brl":  550000,
+                                                  "dotacao_atual_brl":  65973,
+                                                  "empenhado_brl":  59913,
+                                                  "liquidado_brl":  32240,
+                                                  "pago_brl":  32240
+                                              },
+                                              {
+                                                  "ano":  2026,
+                                                  "uo":  "32101",
+                                                  "fonte":  "1053",
+                                                  "acao":  "00OE",
+                                                  "descricao_acao":  "Remuneração da Empresa Pré-Sal Petróleo S.A. pela Gestão de Contratos",
+                                                  "ploa_brl":  83948635,
+                                                  "dotacao_inicial_brl":  83948635,
+                                                  "dotacao_atual_brl":  29001477,
+                                                  "empenhado_brl":  0,
+                                                  "liquidado_brl":  0,
+                                                  "pago_brl":  0
+                                              }
+                                          ]
 }

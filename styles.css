@@ -15,6 +15,8 @@
   --danger-bg: #fee2e2;
   --success: #059669;
   --success-bg: #d1fae5;
+  --mme: #7c3aed;
+  --mme-bg: #ede9fe;
   --radius: 14px;
   --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
 }
@@ -597,3 +599,24 @@ footer a { color: #38bdf8; text-decoration: none; }
   table { page-break-inside: avoid; font-size: 9pt; }
   h2 { page-break-after: avoid; }
 }
+
+/* Perspectiva MME (Fonte 1053) */
+.kpi-card.mme { border-top-color: var(--mme); }
+.kpi-card.mme .kpi-value { color: var(--mme); }
+.badge-purple { background: var(--mme-bg); color: #5b21b6; }
+.callout.mme { border-left-color: var(--mme); background: #f5f3ff; }
+.callout.mme h4 { color: #5b21b6; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.filter-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.filter-btn:hover { border-color: var(--mme); color: var(--mme); }
+.filter-btn.active { background: var(--mme); border-color: var(--mme); color: #fff; }

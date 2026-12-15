@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Observatório da Fonte 1066 &amp; CFURH (2017–2026) | Transparência Hídrica</title>
-  <meta name="description" content="Painel interativo, auditoria de 10 anos, infográfico multiagêntico, relatório executivo em PDF e dados abertos sobre a Fonte 1066 e a CFURH no Orçamento Federal." />
+  <title>Observatório da Fonte 1066, MME (Fonte 1053) &amp; CFURH (2017–2026) | Transparência Hídrica</title>
+  <meta name="description" content="Painel interativo, análise comparada com o MME (Fonte 1053), auditoria de 10 anos, infográfico multiagêntico, relatório executivo em PDF e dados abertos sobre a Fonte 1066 e a CFURH no Orçamento Federal." />
   <link rel="canonical" href="https://welles-abreu.github.io/painel-cfurh-fonte1066/" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />
-  <meta property="og:title" content="Observatório da Fonte 1066 &amp; CFURH (2017–2026)" />
-  <meta property="og:description" content="Painel interativo, auditoria de 10 anos, infográfico multiagêntico, relatório executivo em PDF e dados abertos sobre a Fonte 1066 e a CFURH no Orçamento Federal." />
+  <meta property="og:title" content="Observatório da Fonte 1066, MME (Fonte 1053) &amp; CFURH (2017–2026)" />
+  <meta property="og:description" content="Painel interativo, análise comparada com o MME (Fonte 1053), auditoria de 10 anos, infográfico multiagêntico, relatório executivo em PDF e dados abertos sobre a Fonte 1066 e a CFURH no Orçamento Federal." />
   <meta property="og:url" content="https://welles-abreu.github.io/painel-cfurh-fonte1066/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,12 +24,13 @@
     <div class="container">
       <div>
         <div class="brand-badge">💧 Dados Públicos • Orçamento Federal • 2017–2026</div>
-        <h1>Observatório da Fonte 1066 &amp; CFURH</h1>
-        <p>Análise técnica de 10 anos sobre a arrecadação dos "royalties da água" (CFURH) e a execução da Fonte Orçamentária 1066 no financiamento da Política Nacional de Recursos Hídricos.</p>
+        <h1>Observatório da Fonte 1066, MME &amp; CFURH</h1>
+        <p>Análise técnica de 10 anos sobre a arrecadação dos "royalties da água" (CFURH), a execução da Fonte Orçamentária 1066 (PNRH/MIDR) e o comparativo discriminado com a cota equivalente do Ministério de Minas e Energia — MME (Fonte 1053).</p>
         <div id="syncStatus" style="margin-top:8px; font-size:0.8rem; opacity:0.9;">🔄 Rotina diária automática (SIOP &amp; ANEEL) • Carregando status...</div>
       </div>
       <nav class="topbar-nav" role="tablist" aria-label="Navegação principal do painel">
         <button class="tab-btn active" role="tab" aria-selected="true" data-tab="painel" onclick="switchTab('painel')">📊 Painel 10 Anos</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="mme" onclick="switchTab('mme')">⚡ Perspectiva MME (1053)</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="auditoria" onclick="switchTab('auditoria')">🔍 Auditoria &amp; Análise Técnica</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="infografico" onclick="switchTab('infografico')">🤖 Infográfico Multiagêntico</button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="relatorio" onclick="switchTab('relatorio')">📑 Relatório Executivo (PDF)</button>
@@ -137,6 +138,165 @@
         <div class="sim-bar" id="simBar"></div>
         <div class="sim-legend" id="simLegend"></div>
         <div id="simNote" class="callout warning" style="margin-top:16px; margin-bottom:0;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA MME: PERSPECTIVA MME (FONTE 1053) ==================== -->
+    <section id="tab-mme" class="tab-panel">
+      <div class="callout mme">
+        <h4>⚡ Simetria Legal vs. Assimetria Orçamentária: MME (Fonte 1053) e PNRH (Fonte 1066)</h4>
+        <p>Pela Lei nº 8.001/1990 (com redação da Lei nº 13.661/2018), o <strong>Ministério de Minas e Energia (MME — Fonte 1053, UO 32101)</strong> e a <strong>Política Nacional de Recursos Hídricos (Fonte 1066, UO 53101)</strong> recebem exatamente a <strong>mesma alíquota legal de 3%</strong> da parcela de 6,25% da CFURH (R$ 49,13 milhões líquidos cada na LOA 2026). Contudo, os dados do SIOP SPARQL revelam uma assimetria drástica na execução: enquanto a Fonte 1066 teve de 85,77% a 99,18% imobilizados na Reserva <code>0Z00</code>, o MME manteve <strong>0% na Reserva 0Z00 no PLOA</strong> (2023–2026) e empenhou <strong>R$ 169,87 milhões</strong> no triênio 2023–2025 — <strong>22,9 vezes mais</strong> do que os R$ 7,43 milhões empenhados na Fonte 1066.</p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card mme">
+          <div class="kpi-label"><span class="has-tooltip" tabindex="0">Cota Líquida MME — Fonte 1053 (2026) <i class="tooltip-icon">i</i><span class="tooltip-box">Parcela legal da CFURH destinada ao MME na LOA 2026 (R$ 49,13 mi), idêntica ao centavo à cota da Fonte 1066. Na UO 32101, o total de PLOA/LOA (com saldos) somou R$ 83,95 mi em 2026.</span></span></div>
+          <div class="kpi-value">R$ 49,13 mi</div>
+          <div class="kpi-desc">Idêntica à Fonte 1066; PLOA/LOA total na UO 32101: R$ 83,95 mi.</div>
+        </div>
+        <div class="kpi-card success">
+          <div class="kpi-label"><span class="has-tooltip" tabindex="0">Empenhado MME (2023–2025) <i class="tooltip-icon">i</i><span class="tooltip-box">Soma efetivamente empenhada pela UO 32101 (Administração Direta do MME) na Fonte 1053 nos exercícios encerrados de 2023 a 2025, segundo o SIOP SPARQL.</span></span></div>
+          <div class="kpi-value">R$ 169,87 mi</div>
+          <div class="kpi-desc">22,9x superior ao empenhado na Fonte 1066 (R$ 7,43 mi no mesmo período).</div>
+        </div>
+        <div class="kpi-card mme">
+          <div class="kpi-label"><span class="has-tooltip" tabindex="0">Reserva 0Z00 no PLOA do MME <i class="tooltip-icon">i</i><span class="tooltip-box">Percentual do PLOA da Fonte 1053 na UO 32101 estacionado na Reserva de Contingência Financeira (0Z00). Apenas em 2024 houve R$ 444,87 mil (0,45%) na dotação inicial.</span></span></div>
+          <div class="kpi-value">0,00%</div>
+          <div class="kpi-desc">De 2023 a 2026, o MME alocou 100% do PLOA em ações operacionais/contratuais.</div>
+        </div>
+        <div class="kpi-card warning">
+          <div class="kpi-label"><span class="has-tooltip" tabindex="0">Concentração na Ação 00OE (2026) <i class="tooltip-icon">i</i><span class="tooltip-box">Em 2026, toda a dotação inicial da Fonte 1053 na UO 32101 (R$ 83,95 mi) foi concentrada na Ação 00OE (Remuneração da Pré-Sal Petróleo S.A. - PPSA), ajustada depois para R$ 29,00 mi.</span></span></div>
+          <div class="kpi-value">100,00%</div>
+          <div class="kpi-desc">R$ 83,95 mi na PPSA (00OE); Dotação Atual de R$ 29,00 mi sem empenho até o momento.</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title"><span class="has-tooltip" tabindex="0">1. Execução Comparada: MME (Fonte 1053) vs. PNRH (Fonte 1066) <i class="tooltip-icon">i</i><span class="tooltip-box">Compara o PLOA idêntico das duas fontes (linha tracejada) com o valor efetivamente empenhado pelo MME (roxo) e pela área de Recursos Hídricos na Fonte 1066 (âmbar) entre 2023 e 2026.</span></span></div>
+              <div class="card-subtitle">UO 32101 (MME) vs. UO 53101 (MIDR) em R$ milhões — SIOP SPARQL Oficial</div>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="chartMmeVs1066"></canvas></div>
+          <p class="card-subtitle" style="margin-top:10px;">*Nota metodológica: No SIOP, a Fonte 1053 também financia a ANM (UO 32396, via CFEM). Este painel isola a <strong>UO 32101 (MME — Administração Direta)</strong>, cujo PLOA total coincide ao centavo com a UO 53101 (Fonte 1066) em 2023–2026.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title"><span class="has-tooltip" tabindex="0">2. Destinação Discriminada do MME na Fonte 1053 (2023–2026) <i class="tooltip-icon">i</i><span class="tooltip-box">Mostra em quais ações orçamentárias o MME alocou a Fonte 1053 no PLOA de cada ano: Remuneração da PPSA (00OE), Administração da Unidade (2000), TI (218T) e ações finalísticas de energia/mineração.</span></span></div>
+              <div class="card-subtitle">Alocação no PLOA por grupo de ações na UO 32101 (em R$ milhões) — SIOP SPARQL</div>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="chartMmeAcoes"></canvas></div>
+          <p class="card-subtitle" style="margin-top:10px;">*Em 2023–2025, o MME utilizou a Fonte 1053 para custeio administrativo (<code>2000</code>), TI (<code>218T</code>), planejamento energético/mineral e PPSA (<code>00OE</code>). Em 2026, 100% migrou para a ação <code>00OE</code>.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Resumo Anual da Execução do MME na Fonte 1053 (UO 32101) vs. Fonte 1066 (2023–2026)</div>
+            <div class="card-subtitle">Comparação consolidada de PLOA, Dotação Inicial, Dotação Atual, Empenhado, Liquidado e Pago extraída do SIOP SPARQL.</div>
+          </div>
+          <span class="badge badge-purple">✔ UO 32101 • Fonte 1053</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Exercício</th>
+                <th class="num">PLOA Idêntico (R$)</th>
+                <th class="num">MME Dot. Atual (R$)</th>
+                <th class="num">MME Empenhado (R$)</th>
+                <th class="num">MME Liquidado (R$)</th>
+                <th class="num">MME Pago (R$)</th>
+                <th class="num">% Emp. MME s/ Atual</th>
+                <th class="num">1066 Empenhado (R$)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>2023</strong></td>
+                <td class="num">84.316.377,00</td>
+                <td class="num">73.424.045,00</td>
+                <td class="num"><strong>73.165.545,00</strong></td>
+                <td class="num">57.230.027,00</td>
+                <td class="num">56.963.077,00</td>
+                <td class="num"><span class="badge badge-green">99,65%</span></td>
+                <td class="num">2.869.654,35</td>
+              </tr>
+              <tr>
+                <td><strong>2024</strong></td>
+                <td class="num">98.065.433,00</td>
+                <td class="num">67.002.812,00</td>
+                <td class="num"><strong>65.224.855,00</strong></td>
+                <td class="num">44.439.514,00</td>
+                <td class="num">43.708.309,00</td>
+                <td class="num"><span class="badge badge-green">97,35%</span></td>
+                <td class="num">3.398.304,67</td>
+              </tr>
+              <tr>
+                <td><strong>2025</strong></td>
+                <td class="num">108.856.688,00</td>
+                <td class="num">31.560.956,00</td>
+                <td class="num"><strong>31.479.096,00</strong></td>
+                <td class="num">21.078.387,00</td>
+                <td class="num">20.949.035,00</td>
+                <td class="num"><span class="badge badge-green">99,74%</span></td>
+                <td class="num">1.164.370,00</td>
+              </tr>
+              <tr>
+                <td><strong>2026*</strong></td>
+                <td class="num">83.948.635,00</td>
+                <td class="num">29.001.477,00</td>
+                <td class="num">0,00</td>
+                <td class="num">0,00</td>
+                <td class="num">0,00</td>
+                <td class="num"><span class="badge badge-amber">0,00%</span></td>
+                <td class="num">692.464,00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Detalhamento Discriminado do MME — Fonte 1053 (UO 32101, SIOP 2023–2026)</div>
+            <div class="card-subtitle">Todas as 29 linhas de ações orçamentárias executadas pelo MME com recursos da Fonte 1053. Filtre por exercício para inspecionar cada item.</div>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filtrar tabela do MME por exercício">
+            <button class="filter-btn active" data-mme-year="all" onclick="filterMmeTable('all')">Todos (29)</button>
+            <button class="filter-btn" data-mme-year="2023" onclick="filterMmeTable('2023')">2023</button>
+            <button class="filter-btn" data-mme-year="2024" onclick="filterMmeTable('2024')">2024</button>
+            <button class="filter-btn" data-mme-year="2025" onclick="filterMmeTable('2025')">2025</button>
+            <button class="filter-btn" data-mme-year="2026" onclick="filterMmeTable('2026')">2026</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Exercício</th>
+                <th>Ação</th>
+                <th>Descrição da Ação Orçamentária (MME / UO 32101)</th>
+                <th class="num">PLOA (R$)</th>
+                <th class="num">Dot. Inicial (R$)</th>
+                <th class="num">Dot. Atual (R$)</th>
+                <th class="num">Empenhado (R$)</th>
+                <th class="num">Liquidado (R$)</th>
+                <th class="num">Pago (R$)</th>
+              </tr>
+            </thead>
+            <tbody id="mmeDetailBody">
+              <tr><td colspan="9">Carregando dados discriminados do MME...</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -393,12 +553,12 @@
 
       <article class="report-doc">
         <div class="print-only-header">
-          <h1>Relatório Executivo: Análise de 10 Anos da Fonte 1066 e da CFURH no Orçamento Federal (2017–2026)</h1>
+          <h1>Relatório Executivo: Análise de 10 Anos da Fonte 1066, MME (Fonte 1053) e CFURH (2017–2026)</h1>
           <p>Observatório de Transparência Hídrica • Fonte: Dados Públicos (SIOP, MPO, ANEEL, Planalto, Tesouro Nacional)</p>
         </div>
 
         <h2>1. Sumário Executivo</h2>
-        <p>Este relatório apresenta uma análise técnica e histórica de 10 anos (2017–2026, com projeção do PLOA 2027) sobre a arrecadação da <strong>Compensação Financeira pela Utilização de Recursos Hídricos (CFURH)</strong> e a execução orçamentária da <strong>Fonte 1066</strong> (antiga Fonte 134 até 2022) no Orçamento Geral da União.</p>
+        <p>Este relatório apresenta uma análise técnica e histórica de 10 anos (2017–2026, com projeção do PLOA 2027) sobre a arrecadação da <strong>Compensação Financeira pela Utilização de Recursos Hídricos (CFURH)</strong>, a execução orçamentária da <strong>Fonte 1066</strong> (antiga Fonte 134 até 2022) e a análise comparada com a cota equivalente do <strong>Ministério de Minas e Energia — MME (Fonte 1053, UO 32101)</strong> no Orçamento Geral da União.</p>
         <p>Os dados públicos auditados demonstram um paradoxo fiscal crítico: enquanto a arrecadação nacional da CFURH cresceu <strong>+31,08%</strong> entre 2023 e 2026 (passando de R$ 1,999 bilhão para R$ 2,620 bilhões), a dotação destinada à principal ação de planejamento nacional das águas (<strong>Ação 20VS</strong>) caiu para apenas <strong>R$ 300 mil</strong> na LOA 2026 e <strong>R$ 94,08 mil</strong> no PLOA 2027.</p>
         <p>A auditoria orçamentária revela que essa escassez possui duas camadas distintas: (i) a incidência da <strong>Desvinculação de Receitas da União (DRU) de 30%</strong> a partir de 2025 (EC nº 135/2024), que retirou R$ 40,54 milhões da Fonte 1066 no biênio 2025–2026; e (ii) principalmente, a <strong>esterilização orçamentária na origem</strong>, pela qual <strong>99,18%</strong> (2026) e <strong>99,75%</strong> (PLOA 2027) dos recursos líquidos da Fonte 1066 na Unidade Orçamentária 53101 permanecem retidos na <strong>Ação 0Z00 (Reserva de Contingência Financeira)</strong> por ausência de limite de despesa primária sob a Lei Complementar nº 200/2023.</p>
 
@@ -420,7 +580,15 @@
         <p>A auditoria matemática comprova que, em 2025 e 2026, a DRU retirou exatamente <strong>30,00%</strong> da parcela federal bruta (R$ 142,85 milhões em 2025 e R$ 154,41 milhões em 2026), preservando intactos os 80,36% pertencentes a Estados, DF e Municípios. Mesmo após esse desconto, a Fonte 1066 manteve <strong>R$ 83,95 milhões</strong> na LOA 2026 e <strong>R$ 86,98 milhões</strong> no PLOA 2027 (somados ingressos e superávits na UO 53101).</p>
         <p>Contudo, na elaboração do orçamento, <strong>99,18%</strong> (2026) e <strong>99,75%</strong> (PLOA 2027) desses recursos já nascem alocados na Ação <strong>0Z00 (Reserva de Contingência Financeira)</strong>. Como a Reserva 0Z00 não autoriza execução de despesas, os recursos ficam contabilmente imobilizados para gerar colchão de resultado primário.</p>
 
-        <h2>5. Recomendações de Política Pública</h2>
+        <h2>5. Perspectiva Comparada: MME (Fonte 1053) vs. Gestão Hídrica (Fonte 1066)</h2>
+        <p>A comparação com o <strong>Ministério de Minas e Energia (UO 32101, Fonte 1053)</strong> — detentor da exata mesma alíquota legal de 3% da CFURH (R$ 49,13 milhões líquidos na LOA 2026) e do mesmo PLOA total (R$ 84,32 mi em 2023; R$ 98,07 mi em 2024; R$ 108,86 mi em 2025; R$ 83,95 mi em 2026) — evidencia que a imobilização na Reserva <code>0Z00</code> não é uma fatalidade jurídica, mas uma escolha alocativa de limite primário:</p>
+        <ul>
+          <li><strong>Execução efetiva no MME (2023–2025):</strong> Com 0% do PLOA alocado em <code>0Z00</code>, a UO 32101 empenhou <strong>R$ 73,17 mi</strong> (2023), <strong>R$ 65,22 mi</strong> (2024) e <strong>R$ 31,48 mi</strong> (2025) — totalizando <strong>R$ 169,87 milhões</strong> (acima de 97% da dotação atual em todos os anos), distribuídos em custeio administrativo (<code>2000</code>), tecnologia da informação (<code>218T</code>), planejamento energético/mineral (<code>4887</code>, <code>4892</code>, <code>4897</code>) e remuneração da PPSA (<code>00OE</code>).</li>
+          <li><strong>Assimetria de 22,9x:</strong> No mesmo triênio 2023–2025, a Fonte 1066 (UO 53101) empenhou apenas <strong>R$ 7,43 milhões</strong> somando as ações <code>20VR</code> e <code>20VS</code>.</li>
+          <li><strong>Inflexão em 2026 no MME:</strong> Na LOA 2026, 100% da Fonte 1053 na UO 32101 (R$ 83,95 mi) foi concentrada na Ação <code>00OE</code> (PPSA), reduzida posteriormente para Dotação Atual de R$ 29,00 mi.</li>
+        </ul>
+
+        <h2>6. Recomendações de Política Pública</h2>
         <ul>
           <li><strong>Curto prazo (Desbloqueio de Limite Primário):</strong> Conversão de parcela da disponibilidade já existente na Ação 0Z00 (Fonte 1066) em limite de despesa primária para as Ações 20VS e 20VR, permitindo a execução da PNRH e a regularização de compromissos federativos.</li>
           <li><strong>Médio prazo (Proteção Orçamentária):</strong> Aperfeiçoamento das diretrizes orçamentárias (Anexo III da LDO) para resguardar as ações finalísticas da CFURH contra limitações de empenho, associado a estudos interinstitucionais sobre a incidência da DRU sobre receitas vinculadas à segurança hídrica.</li>
@@ -509,6 +677,11 @@
             <p>PLOA, Dotação Atual e Empenhado por ação na UO 53101.</p>
             <a class="btn btn-primary" style="margin-top:10px;" href="data/fonte1066_siop_2023_2027.csv" download>⬇️ Baixar CSV (SIOP 1066)</a>
           </div>
+          <div class="callout mme" style="margin-bottom:0;">
+            <h4>⚡ Execução MME Discriminada — Fonte 1053 (2023–2026)</h4>
+            <p>Todas as 29 linhas por ação na UO 32101 (PLOA, Dotação, Empenhado, Liquidado e Pago).</p>
+            <a class="btn btn-primary" style="margin-top:10px;" href="data/fonte1053_mme_siop_2023_2026.csv" download>⬇️ Baixar CSV (MME 1053)</a>
+          </div>
           <div class="callout success" style="margin-bottom:0;">
             <h4>🧩 Pacote Completo em JSON</h4>
             <p>Metadados, fontes oficiais e todas as séries consolidadas.</p>
@@ -534,7 +707,7 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong>SIOP (MPO/SOF)</strong></td><td>Painel do Orçamento Federal — Consulta Livre por Ação (<code>20VS</code>, <code>20VR</code>, <code>0Z00</code>) e Fonte (<code>1066</code>/<code>134</code>)</td><td><a href="https://www1.siop.planejamento.gov.br" target="_blank" rel="noopener noreferrer">siop.planejamento.gov.br ↗</a></td></tr>
+              <tr><td><strong>SIOP (MPO/SOF)</strong></td><td>Painel do Orçamento Federal — Consulta Livre por Ação (<code>20VS</code>, <code>20VR</code>, <code>0Z00</code>, <code>00OE</code>, <code>2000</code>, <code>218T</code>) e Fonte (<code>1066</code>/<code>1053</code>/<code>134</code>)</td><td><a href="https://www1.siop.planejamento.gov.br" target="_blank" rel="noopener noreferrer">siop.planejamento.gov.br ↗</a></td></tr>
               <tr><td><strong>ANEEL — CFURH</strong></td><td>Painel Integrado de Dados da CFURH, TAR e Cadernos Temáticos</td><td><a href="https://www.gov.br/aneel/pt-br/assuntos/geracao/compensacao-financeira" target="_blank" rel="noopener noreferrer">gov.br/aneel (CFURH) ↗</a></td></tr>
               <tr><td><strong>ANEEL — Dados Abertos</strong></td><td>Bases brutas em CSV e JSON de arrecadação e repasses por usina e município</td><td><a href="https://dadosabertos.aneel.gov.br" target="_blank" rel="noopener noreferrer">dadosabertos.aneel.gov.br ↗</a></td></tr>
               <tr><td><strong>Portal da Transparência (CGU)</strong></td><td>Execução de despesas por ação orçamentária e empenhos</td><td><a href="https://portaldatransparencia.gov.br/" target="_blank" rel="noopener noreferrer">portaldatransparencia.gov.br ↗</a></td></tr>
@@ -552,7 +725,7 @@
 
   <footer>
     <div class="container">
-      <p><strong>Observatório da Fonte 1066 &amp; CFURH (2017–2026)</strong> — Projeto de Transparência Pública com Dados Abertos.</p>
+      <p><strong>Observatório da Fonte 1066, MME (Fonte 1053) &amp; CFURH (2017–2026)</strong> — Projeto de Transparência Pública com Dados Abertos.</p>
       <p style="margin-top:6px;">Conformidade integral com a LGPD (Lei nº 13.709/2018) e LAI (Lei nº 12.527/2011). Nenhum dado pessoal ou informação de trâmite interno é exibido.</p>
     </div>
   
