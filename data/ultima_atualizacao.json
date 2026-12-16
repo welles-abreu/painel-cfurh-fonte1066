@@ -1,6 +1,7 @@
 {
-  "ultima_verificacao": "2026-12-15 03:10:37 BRT",
+  "ultima_verificacao": "2026-12-16 01:07:48 BRT",
   "siop_ok": true,
   "aneel_ok": true,
-  "observacoes": []
+  "observacoes": [],
+  "siop_mme_ok": true
 }
