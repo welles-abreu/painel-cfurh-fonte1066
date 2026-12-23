@@ -1,7 +1,8 @@
 {
-  "ultima_verificacao": "2026-12-22 13:29:42 BRT",
-  "siop_ok": true,
+  "ultima_verificacao": "2026-12-23 13:19:42 BRT",
+  "siop_ok": false,
   "aneel_ok": true,
-  "observacoes": [],
-  "siop_mme_ok": true
+  "observacoes": [
+    "SIOP SPARQL indisponível nesta execução: <urlopen error timed out>"
+  ]
 }
